@@ -1,0 +1,2 @@
+# College-Navi
+For the CMSC 447 (Software Engineering I) team Code Diass's project: College Navi, a website that will help students, preparing to go to college, navigate teh college process
