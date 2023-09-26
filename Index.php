@@ -217,13 +217,14 @@ if ( mysqli_num_rows(mysqli_query($conn,"SHOW TABLES LIKE 'MAIN_DATA'")) == 0 ){
 
     $result = mysqli_query($conn,$sql);
 
-    print("<h1>TABLE CREATED</h1>");
+    print("<h3>TABLE CREATED.</h3>");
 
 
     
     // Gets data from csv file and puts it into database
     $file = fopen('COLLEGE_DATA.csv', 'r');
 
+    $index = 1;
 
     while ( !feof($file) && ($index <= 5110) ){
 
@@ -231,7 +232,6 @@ if ( mysqli_num_rows(mysqli_query($conn,"SHOW TABLES LIKE 'MAIN_DATA'")) == 0 ){
 
         $line_data = str_getcsv($line, ',');
 
-        print("<h3>school " . $index . " done.</h3>");
 
         $name = $line_data[1] ?? NULL;
         $id = $line_data[0] ?? NULL;
@@ -506,10 +506,11 @@ if ( mysqli_num_rows(mysqli_query($conn,"SHOW TABLES LIKE 'MAIN_DATA'")) == 0 ){
 
         $result = mysqli_query($conn,$sql);
         
+        $index = $index + 1;
 
     }
 
-    print("<h5>Database Loading Complete.</h5>");
+    print("<h4>Database Loading Complete.</h4>");
 
     fclose($file);
     
