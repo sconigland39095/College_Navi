@@ -99,11 +99,11 @@
 //
 
 
-$servername = "localhost";
-$username = "root";
-$password = "password";
+$dbservername = "localhost";
+$dbusername = "root";
+$dbpassword = "password";
 
-$conn = new mysqli($servername, $username, $password);
+$conn = new mysqli($dbservername, $dbusername, $dbpassword);
 
 // Check that connection was successful
 if ($conn->connect_error) {
@@ -510,6 +510,7 @@ if ( mysqli_num_rows(mysqli_query($conn,"SHOW TABLES LIKE 'MAIN_DATA'")) == 0 ){
 
     }
 
+
     print("<h4>Database Loading Complete.</h4>");
 
     fclose($file);
@@ -519,27 +520,10 @@ if ( mysqli_num_rows(mysqli_query($conn,"SHOW TABLES LIKE 'MAIN_DATA'")) == 0 ){
 
 
 
-
+// CLOSE CONNECTION TO DATABASE
 mysqli_close($conn);
 
 ?>
 
 
-<html>
-<head>
 
-
-
-</head>
-<body>
-
-
-<br>HELLO
-
-
-
-
-
-</body>
-
-</html>
