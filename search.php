@@ -61,7 +61,8 @@ CHECKBOX FOR SCHOOL QUALIFIERS
 
 
 <!--//////////////////   SEARCH FORM    ///////////////////////-->
-<form>
+<form method="post" action="result.php">
+
 
     <label for="Name">School Name:</label>
     <input type="text" id="schoolname" name="schoolname">
@@ -69,7 +70,7 @@ CHECKBOX FOR SCHOOL QUALIFIERS
     <label for="Name">State:</label>
     <select name="schoolstate" id="schoolstate">
 
-        <option value="NULL">N/A</option>
+        <option value="null">N/A</option>
         <option value="Alaska">Alaska</option>
         <option value="AZ">Arizona</option>
         <option value="Arkansas">Arkansas</option>
@@ -125,32 +126,11 @@ CHECKBOX FOR SCHOOL QUALIFIERS
     </select>
 
 
-
+    <input type="submit" id="searchbutton" value="Search" style="color:red">
 
 
 </form>
 
-
-
-<!-- PROCESS SEARCH FORM INTO SQL QUERY AND RETRIEVE INFORMATION FROM DATABASE -->
-
-
-
-
-
-
-
-
-
-<!--//////////////////    RESULTS TABLE     ///////////////////////-->
-<table>
-
-
-
-
-
-
-</table>
 
 </body>
 
