@@ -6,6 +6,7 @@
 
 ////// Receives and Validates data from search
 
+// NAME
 if (isset($_POST["schoolname"])){
     $name = $_POST["schoolname"];
 }
@@ -14,12 +15,12 @@ else {
 }
 
 
-
+// STATE
 if (isset($_POST["schoolstate"])){
     $state = $_POST["schoolstate"];
 }
 else {
-    $name = null;
+    $state = null;
 }
 
 if ($state === "null"){
@@ -34,7 +35,31 @@ if ($state === "null"){
 
 
 
-/////// Connect to database
+
+
+
+
+
+
+
+
+
+
+// SORT
+if (isset($_POST["sort"])){
+    $sort = $_POST["sort"];
+}
+else {
+    $sort = null;
+}
+
+if ($sort === "null"){
+
+    $sort = null;
+
+}
+
+/////// Connect to database ////////////////////////
 
 $dbservername = "localhost";
 $dbusername = "root";
@@ -51,31 +76,49 @@ $result = mysqli_query($conn,$sql);
 
 
 
-/////////// Formats and creates query to be sent to dataabase 
+/////////// Formats and creates query to be sent to dataabase  ////////////////////////////////////////////////////////////
 
 $SEARCH = "SELECT name,city,state,url,tuitionfee_in,tuitionfee_out,total_students FROM MAIN_DATA";
 
-if ($name != null){
-
+// Set regular expression for name to match all names if no name is given in the search
+if ($name == null){
+    $SEARCH = $SEARCH . " WHERE name LIKE '%'";
+}
+else{
+    // Otherwise, Filter schools by name using regular expression
     $SEARCH = $SEARCH . " WHERE name REGEXP '$name'";
-
 }
 
+
+
+// Filter by state if a state was selected
 if ($state != null){
 
-    $SEARCH = $SEARCH . " AND STATE = $state";
+    $SEARCH = $SEARCH . " AND state = '$state'";
 
 }
 
 
+
+
+
+// Sort by specific parameter if selected
+if ($sort != null){
+
+    $SEARCH = $SEARCH . $sort;
+
+}
 
 
 
 // Limit the output of the database to avoid slowing down the page
-$SEARCH = $SEARCH . " LIMIT 200";
+$SEARCH = $SEARCH . " LIMIT 250";
 
 
-//[may move statement to page section below]
+//print query statement for testing
+echo("<h3>QUERY:". $SEARCH ." </h3>");
+
+//// Send query to database and store in result
 $RESULT = mysqli_query($conn,$SEARCH);
 
 
