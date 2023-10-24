@@ -24,10 +24,6 @@ CHECKBOX FOR SCHOOL QUALIFIERS
 
 <input type="button">
 <input type="checkbox">
-<input type="color">
-<input type="date">
-<input type="datetime-local">
-<input type="email">
 <input type="file">
 <input type="hidden">
 <input type="image">
@@ -140,7 +136,23 @@ CHECKBOX FOR SCHOOL QUALIFIERS
     </select>
 
 
-    <input type="submit" id="searchbutton" value="Search" style="color:red">
+    <br>
+    <label for="hbcu"> Historically Black College/University</label>
+    <input type="checkbox" id="hbcu" name="hbcu" value=" AND HBCU = 1">
+  
+    <!--
+    //  HBCU                    Historically Black College/University [True/False]
+    //  PBI                     Predominantly Black Institution [True/False]
+    //  ANNHI                   Alaska Native/Native Hawaiian-serving institution [True/False]
+    //  TRIBAL                  Tribal College/University [True/False]
+    //  AANAPII                 Asian American/Native American/Pacific Islander-serving institution [True/False]
+    //  HSI                     Hispanic-serving institution [True/False]
+    //  NANTI                   Native American non-tribal institution [True/False]
+    //  MEN_ONLY                Men-Only College [True/False]
+    //  WOMEN_ONLY              Women-Only College [True/False]
+    -->
+
+    <input type="submit" id="searchbutton" value="Search" style="color:green">
 
 
 </form>

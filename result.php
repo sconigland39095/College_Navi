@@ -30,9 +30,16 @@ if ($state === "null"){
 }
 
 
+// Demographic markers
 
+if (isset($_POST["hbcu"])){
 
+    $hbcu = $_POST["hbcu"];
 
+}
+else{
+    $hbcu = null;
+}
 
 
 
@@ -98,7 +105,12 @@ if ($state != null){
 
 }
 
+//Filter by HBCU if selected
+if ($hbcu != null){
 
+    $SEARCH = $SEARCH . $hbcu;
+
+}
 
 
 
