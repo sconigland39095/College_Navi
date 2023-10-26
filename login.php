@@ -1,7 +1,7 @@
 
 <?php
 
-
+include_once("data.php");
 
 
 
@@ -11,9 +11,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $username = $_POST["username"];
     $password = $_POST["password"];
-
-    print("U: " . $username . " ");
-    print("P: " . $password . " ");
 
 
     $dbservername = "localhost";
@@ -28,26 +25,46 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     die("Connection failed: " . $conn->connect_error);
     }
 
-
+    $result = mysqli_query($conn,"USE COLLEGE_DATA");
 
     // CHECK THAT USERS TABLE EXISTS AND TRY TO FIND SPECIFIED USER, PROVIDE ERROR MESSAGE IF USER[OR TABLE] DOES NOT EXIST OR IF PASSWORD IS INCORRECT
     // CHECKS THAT TABLE EXISTS
-    if ( mysqli_num_rows(mysqli_query($conn,"SHOW TABLES LIKE 'USERS.MAIN_USERS'")) == 0 ){
+    if ( mysqli_num_rows(mysqli_query($conn,"SHOW TABLES LIKE 'USER_DATA'")) == 0 ){
 
-        print("USER NOT FOUND.");
+        print("ERROR: NO USERS TABLE IN DATABASE.");
         
     }
     //CHECK THAT SPECIFIED USER EXISTS
-    else if ( mysqli_num_rows(mysqli_query($conn,"SELECT * FROM 'USERS.MAIN_USERS'")) != 0 ){
+    else if ( mysqli_num_rows(mysqli_query($conn,"SELECT * FROM USER_DATA")) != 0 ){
+
+        if( mysqli_num_rows( mysqli_query($conn,"SELECT * FROM USER_DATA WHERE USERNAME = '$username'") ) == 0){
+            print("ERROR: USERNAME OR PASSWORD INCORRECT");
+        }
+        else{
+
+            $user = mysqli_query($conn,"SELECT * FROM USER_DATA WHERE USERNAME = '$username'");
+
+            $user_info = $user->fetch_assoc();
+
+            $hash = $user_info["P_HASH"];
+
+            if( password_verify($password,$hash) ){
+
+                print("LOGIN SUCCESSFUL");
+
+            }
+            else{
+                print("ERROR: USERNAME OR PASSWORD INCORRECT");
+            }
 
 
 
-        //TO DO
+        }
 
     }
     else{
 
-        //TO DO
+        print("ERROR: NO USERS FOUND.");
 
     }
 
@@ -89,7 +106,7 @@ Login Below:<br>
   <input type="password" id="password" name="password" required><br>
   <input type="submit" value="LOG IN">
   <hr>
-  <p>Need to create an account?</p><a href="register.php">Register</a>
+  <p>Need to create an account? </p><a href="register.php">Register</a>
 
 
 </form>

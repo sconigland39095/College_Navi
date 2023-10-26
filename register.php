@@ -4,48 +4,102 @@
 
 // Registration page to add users to database or return error if user already exists.
 
+//connects to database
+$dbservername = "localhost";
+$dbusername = "root";
+$dbpassword = "";
 
-// Get values for username and password when form is submitted
+$conn = new mysqli($dbservername, $dbusername, $dbpassword);
+
+if ($conn->connect_error) {
+die("Connection failed: " . $conn->connect_error);
+}
+
+
+// Create user_data table if it does not exist, and use it
+$sql = "USE COLLEGE_DATA";
+$result = mysqli_query($conn,$sql);
+
+$sql = "CREATE TABLE IF NOT EXISTS USER_DATA(
+
+  USER_ID INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  USERNAME VARCHAR(20) UNIQUE NOT NULL,
+  P_HASH VARCHAR(256) NOT NULL,
+  SAT_SCORE INT DEFAULT NULL
+
+  
+)";
+//add any other single attribute data for each user here (email, progress, etc.)
+
+
+$result = mysqli_query($conn,$sql);
+
+//Create saved_schools table if it does not exist 
+
+$sql = "CREATE TABLE IF NOT EXISTS SAVED_SCHOOLS(
+
+  USER_ID INT NOT NULL,
+  SCHOOL_ID INT NOT NULL,
+  FOREIGN KEY (USER_ID) REFERENCES USER_DATA(USER_ID),
+  FOREIGN KEY (SCHOOL_ID) REFERENCES MAIN_DATA(ID),
+  PRIMARY KEY (USER_ID,SCHOOL_ID)
+
+)";
+
+$result = mysqli_query($conn,$sql);
+
+mysqli_close($conn);
+
+
+
+function addUser($username,$hash){
+
+  $dbservername = "localhost";
+  $dbusername = "root";
+  $dbpassword = "";
+
+  $conn = new mysqli($dbservername, $dbusername, $dbpassword);
+
+  if ($conn->connect_error) {
+  die("Connection failed: " . $conn->connect_error);
+  }
+
+  $sql = "USE COLLEGE_DATA";
+  $result = mysqli_query($conn,$sql);
+
+
+  // Add new user into user_data table
+  $sql = "INSERT INTO USER_DATA (USER_ID,USERNAME,P_HASH,SAT_SCORE) VALUES (DEFAULT,'$username','$hash',NULL)";
+  
+  $result = mysqli_query($conn,$sql);
+
+
+  if ($result == TRUE){
+    print("<br>User Created Successfully! <a href='login.php'>Click here to Login.</a><br>");
+  }
+  else{
+    print("ERROR OCCURED, Please try again.");
+  }
+  // NOTE: still need to add error checking so the site notifies a user if a certain username is already takes without crashing
+
+  mysqli_close($conn);
+
+}
+
+
+
+// runs addUser function to append new user to database when register button is pressed
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
   $username = $_POST["username"];
   $password = $_POST["password"];
 
+  // Calculate hash for password to be stored
+  $hash = password_hash($password, PASSWORD_DEFAULT);
 
-
-  print("u: " . $username . " ");
-  print("p: " . $password . " ");
-
-  
-
+  addUser($username,$hash);
     
 }
-
-
-
-
-// Create and use users database
-$sql = "CREATE DATABASE IF NOT EXISTS USERS";
-$result = mysqli_query($conn,$sql);
-
-$sql = "USE USERS";
-$result = mysqli_query($conn,$sql);
-
-
-// USER DATA STORED: USER_ID, USERNAME, PASSWORD[HASH?], SAT_SCORE[DEFAULT NULL], 
-//FAVORITE SCHOOLS[string of school id's], Application process tracking variable
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 ?>
@@ -66,13 +120,13 @@ Sign-Up Below:<br>
   <input type="text" id="username" name="username" required><br>
   <label for="password">Password:</label><br>
   <input type="password" id="password" name="password" required><br>
-  <input type="submit" value="LOG IN">
+  <input type="submit" value="Register">
   <hr>
 
 
 </form>
 
-<a href='index.php'>Return to Login.</a>
+<a href='login.php'>Return to Login.</a>
 
 </body>
 </html>

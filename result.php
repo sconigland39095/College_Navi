@@ -42,6 +42,33 @@ else{
 }
 
 
+if (isset($_POST["pbi"])){
+
+    $pbi = $_POST["pbi"];
+
+}
+else{
+    $pbi = null;
+}
+
+if (isset($_POST["annhi"])){
+
+    $annhi = $_POST["annhi"];
+
+}
+else{
+    $annhi = null;
+}
+
+if (isset($_POST["tribal"])){
+
+    $tribal = $_POST["tribal"];
+
+}
+else{
+    $tribal = null;
+}
+
 // SORT
 if (isset($_POST["sort"])){
     $sort = $_POST["sort"];
@@ -103,6 +130,26 @@ if ($hbcu != null){
 
 }
 
+//Filter by PBI if selected
+if ($pbi != null){
+
+    $SEARCH = $SEARCH . $pbi;
+
+}
+
+//Filter by ANNHI if selected
+if ($annhi != null){
+
+    $SEARCH = $SEARCH . $annhi;
+
+}
+
+//Filter by HBCU if selected
+if ($tribal != null){
+
+    $SEARCH = $SEARCH . $tribal;
+
+}
 
 // Sort by specific parameter if selected
 if ($sort != null){
@@ -179,5 +226,11 @@ $RESULT = mysqli_query($conn,$SEARCH);
     $conn->close();
     ?>
 </body>
+
+<footer>
+    <hr>
+    <p>All data used is provided by <a href="https://collegescorecard.ed.gov/data">College Scorecard.</a></p>
+    <p>Data last updated: 2022</p>
+</footer>
 
 </html>

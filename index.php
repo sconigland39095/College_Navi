@@ -126,6 +126,15 @@ CHECKBOX FOR SCHOOL QUALIFIERS
         <br>
         <label for="hbcu"> Historically Black College/University</label>
         <input type="checkbox" id="hbcu" name="hbcu" value=" AND HBCU = 1">
+        <br>
+        <label for="pbi"> Predominantly Black Institution</label>
+        <input type="checkbox" id="pbi" name="pbi" value=" AND PBI = 1">
+        <br>
+        <label for="annhi"> Alaska Native/Native Hawaiian-serving institution</label>
+        <input type="checkbox" id="annhi" name="annhi" value=" AND ANNHI = 1">
+        <br>
+        <label for="tribal"> Tribal College/University</label>
+        <input type="checkbox" id="tribal" name="tribal" value=" AND TRIBAL = 1">
     
         <!--
         //  HBCU                    Historically Black College/University [True/False]
@@ -139,15 +148,16 @@ CHECKBOX FOR SCHOOL QUALIFIERS
         //  WOMEN_ONLY              Women-Only College [True/False]
         -->
 
+        <br>
         <input type="submit" id="searchbutton" value="Search" style="color:green">
 
     </form>
 
-<!-- 
-// Functionality for methods and displaying the checklist 
-// Will have to create containers for the search and for the checklist
-// AKA make look nice (boring)
--->
+    <!-- 
+    // Functionality for methods and displaying the checklist 
+    // Will have to create containers for the search and for the checklist
+    // AKA make look nice (boring)
+    -->
 
     <h2>College Checklist</h2>
     <script src= "methodsChecklist.js"></script>
@@ -155,4 +165,10 @@ CHECKBOX FOR SCHOOL QUALIFIERS
 
 </body>
 
+<footer>
+    <hr>
+    <p>All data used is provided by <a href="https://collegescorecard.ed.gov/data">College Scorecard.</a></p>
+    <p>Data last updated: 2022</p>
+</footer>  
+  
 </html>

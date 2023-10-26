@@ -101,7 +101,7 @@
 
 $dbservername = "localhost";
 $dbusername = "root";
-$dbpassword = "password";
+$dbpassword = "";
 
 $conn = new mysqli($dbservername, $dbusername, $dbpassword);
 
