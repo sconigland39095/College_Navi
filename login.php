@@ -18,7 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     $dbservername = "localhost";
     $dbusername = "root";
-    $dbpassword = "password";
+    $dbpassword = "";
 
     // Connect to database
     $conn = new mysqli($dbservername, $dbusername, $dbpassword);
