@@ -214,7 +214,7 @@ $result = mysqli_query($conn,$sql);
 
 /////////// Formats and creates query to be sent to dataabase  ////////////////////////////////////////////////////////////
 
-$SEARCH = "SELECT name,city,state,url,tuitionfee_in,tuitionfee_out,total_students FROM MAIN_DATA";
+$SEARCH = "SELECT id,name,city,state,url,tuitionfee_in,tuitionfee_out,total_students FROM MAIN_DATA";
 
 // Set regular expression for name to match all names if no name is given in the search
 if ($name == null){
@@ -360,7 +360,7 @@ $SEARCH = $SEARCH . " LIMIT 250";
 
 
 //print query statement for testing
-echo("<h3>QUERY:". $SEARCH ." </h3>");
+//echo("<h3>QUERY:". $SEARCH ." </h3>");
 
 //// Send query to database and store in result
 $RESULT = mysqli_query($conn,$SEARCH);
@@ -376,6 +376,20 @@ $RESULT = mysqli_query($conn,$SEARCH);
     <head>
         <title>College-Navi</title>
         <script src = "methodsChecklist.js"> </script>
+    
+        <script>
+
+            function over(x){
+                x.style.backgroundColor = "lightgray";
+                x.style.cursor = "pointer";
+            }
+            function out(x){
+                x.style.backgroundColor = "white";
+
+            }
+
+        </script>
+
     </head>
 
 <body>
@@ -399,10 +413,20 @@ $RESULT = mysqli_query($conn,$SEARCH);
 
     if ($RESULT->num_rows > 0) {
         while($row = $RESULT->fetch_assoc()) {
+
             $url = $row["url"];
 
+            $schoolid = $row["id"];
+
+            
+            // Creates invisible form for each school named after their ID number and containing an input field with their id number
+            echo("<form id='$schoolid' action='info.php' method='post'>");
+            echo("<input type='hidden' id='schoolnum' name='schoolnum' value='$schoolid'>");
+            echo("</form>");
+
             echo("<tr>");
-            echo("<td>" . $row["name"] . "</td>");
+            // Sets basic events for mouseover and mouseout (defined in script above), Submits hiddern form containing school number to info.php when clicked
+            echo("<td onclick='document.getElementById($schoolid).submit()' onmouseover='over(this)' onmouseout='out(this)'>" . $row["name"] . "</td>");
             echo("<td>" . $row["city"] . "</td>");
             echo("<td>" . $row["state"] . "</td>");
             echo("<td><a href='http://$url'>$url</a></td>");
@@ -414,6 +438,9 @@ $RESULT = mysqli_query($conn,$SEARCH);
             echo("<td><button onclick='addToChecklist(\"" . $row["name"] . " - " . $row["city"] . ", " . $row["state"] . "\")'>Add to Checklist</button></td>");
             
             echo("</tr>");
+
+            
+
         }
     }
 
@@ -421,6 +448,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
 
     $conn->close();
     ?>
+
 </body>
 
 <footer>
