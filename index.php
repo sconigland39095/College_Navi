@@ -2,43 +2,7 @@
 
 <?php   include_once("data.php")  ?>
 
-<!--    Filters to add to search:
 
-search by name [auto complete/regex search]
-
-filter by state [drop down]
-
-filter by highest degree awarded [drop down]
-
-filter by sat score [slider]
-
-SORT BY NAME/SAT SCORE/ACCEPTANCE RATE
-
-FILTER/SORT BY TOTAL NUMBER OF STUDENTS [SLIDER FOR FILTER]
-
-CHECKBOX FOR SCHOOL QUALIFIERS
-
-
-<input type="button">
-<input type="checkbox">
-<input type="file">
-<input type="hidden">
-<input type="image">
-<input type="month">
-<input type="number">
-<input type="password">
-<input type="radio">
-<input type="range">
-<input type="reset">
-<input type="search">
-<input type="submit">
-<input type="tel">
-<input type="text">
-<input type="time">
-<input type="url">
-<input type="week">
-
--->
 
 <html>
     <head>
@@ -46,6 +10,8 @@ CHECKBOX FOR SCHOOL QUALIFIERS
     </head>
 
 <body>
+
+    <h2>College-Navi Search:</h2>
 
     <!--//////////////////   SEARCH FORM    ///////////////////////-->
     <form method="post" action="result.php">
@@ -135,21 +101,65 @@ CHECKBOX FOR SCHOOL QUALIFIERS
         <br>
         <label for="tribal"> Tribal College/University</label>
         <input type="checkbox" id="tribal" name="tribal" value=" AND TRIBAL = 1">
+        <br>
+        <label for="aanapii"> Asian American/Native American/Pacific Islander-serving institution</label>
+        <input type="checkbox" id="aanapii" name="aanapii" value=" AND AANAPII = 1">
+        <br>
+        <label for="hsi"> Hispanic-serving institution</label>
+        <input type="checkbox" id="hsi" name="hsi" value=" AND HSI = 1">
+        <br>
+        <label for="nanti"> Native American non-tribal institution</label>
+        <input type="checkbox" id="nanti" name="nanti" value=" AND NANTI = 1">
+        <br>
+        <label for="men_only"> Men-Only College</label>
+        <input type="checkbox" id="men_only" name="men_only" value=" AND MEN_ONLY = 1">
+        <br>
+        <label for="women_only"> Women-Only College</label>
+        <input type="checkbox" id="women_only" name="women_only" value=" AND WOMEN_ONLY = 1">
     
-        <!--
-        //  HBCU                    Historically Black College/University [True/False]
-        //  PBI                     Predominantly Black Institution [True/False]
-        //  ANNHI                   Alaska Native/Native Hawaiian-serving institution [True/False]
-        //  TRIBAL                  Tribal College/University [True/False]
-        //  AANAPII                 Asian American/Native American/Pacific Islander-serving institution [True/False]
-        //  HSI                     Hispanic-serving institution [True/False]
-        //  NANTI                   Native American non-tribal institution [True/False]
-        //  MEN_ONLY                Men-Only College [True/False]
-        //  WOMEN_ONLY              Women-Only College [True/False]
-        -->
+        <br>
+        <h4>Highest degree awarded:</h4>
+        <input type="radio" id="certificate" name="highest_deg" value=" AND HIGHEST_DEG = 'CERTIFICATE'">
+        <label for="certificate">Certificate</label>
+        <br>
+        <input type="radio" id="associates" name="highest_deg" value=" AND HIGHEST_DEG = 'ASSOCIATES'">
+        <label for="associates">Associates</label>
+        <br>
+        <input type="radio" id="bachelors" name="highest_deg" value=" AND HIGHEST_DEG = 'BACHELORS'">
+        <label for="bachelors">Bachelors</label>
+        <br>
+        <input type="radio" id="graduate" name="highest_deg" value=" AND HIGHEST_DEG = 'GRADUATE'">
+        <label for="graduate">Graduate</label>
+        <br>
+
+        <h4>SAT Score Range:</h4>
+        <label for="satmin">MIN:</label>
+        <input type="number" id="satmin" name="satmin" min="400" max="1600" step="50">
+        <label for="satmax">MAX:</label>
+        <input type="number" id="satmax" name="satmax" min="400" max="1600" step="50">
+
+        
+        <br>
+        <h4>Tuition:</h4>
+        <label for="bachelors">In-State</label>
+        <input type="radio" id="instate" name="tuitionstate" value=" AND TUITIONFEE_IN">
+        <br>
+        <label for="graduate">Out-Of-State</label>
+        <input type="radio" id="outstate" name="tuitionstate" value=" AND TUITIONFEE_OUT" checked>
+        <br>
+
+        <label for="tuitionmin">MIN:</label>
+        <input type="number" id="tuitionmin" name="tuitionmin" min="0" max="100000" step="1000">
+        <label for="tuitionmax">MAX:</label>
+        <input type="number" id="tuitionmax" name="tuitionmax" min="0" max="100000" step="1000">
+
+
 
         <br>
         <input type="submit" id="searchbutton" value="Search" style="color:green">
+
+
+        <hr>
 
     </form>
 

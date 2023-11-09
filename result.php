@@ -69,6 +69,116 @@ else{
     $tribal = null;
 }
 
+if (isset($_POST["aanapii"])){
+
+    $aanapii = $_POST["aanapii"];
+
+}
+else{
+    $aanapii = null;
+}
+
+if (isset($_POST["hsi"])){
+
+    $hsi = $_POST["hsi"];
+
+}
+else{
+    $hsi = null;
+}
+
+if (isset($_POST["nanti"])){
+
+    $nanti = $_POST["nanti"];
+
+}
+else{
+    $nanti = null;
+}
+
+if (isset($_POST["men_only"])){
+
+    $men_only = $_POST["men_only"];
+
+}
+else{
+    $men_only = null;
+}
+
+if (isset($_POST["women_only"])){
+
+    $women_only = $_POST["women_only"];
+
+}
+else{
+    $women_only = null;
+}
+
+
+
+//highest degree filter
+if (isset($_POST["highest_deg"])){
+
+    $highest_deg = $_POST["highest_deg"];
+
+}
+else{
+    $highest_deg = null;
+}
+
+
+//SAT SCORE FILTER
+if (isset($_POST["satmin"])){
+
+    $satmin = $_POST["satmin"];
+
+}
+else{
+    $satmin = null;
+}
+
+if (isset($_POST["satmax"])){
+
+    $satmax = $_POST["satmax"];
+
+}
+else{
+    $satmax = null;
+}
+
+
+//TUITION RANGE FILTER
+
+if (isset($_POST["tuitionstate"])){
+
+    $tuitionstate = $_POST["tuitionstate"];
+
+}
+else{
+    $tuitionstate = null;
+}
+
+if (isset($_POST["tuitionmin"])){
+
+    $tuitionmin = $_POST["tuitionmin"];
+
+}
+else{
+    $tuitionmin = null;
+}
+
+if (isset($_POST["tuitionmax"])){
+
+    $tuitionmax = $_POST["tuitionmax"];
+
+}
+else{
+    $tuitionmax = null;
+}
+
+
+
+
 // SORT
 if (isset($_POST["sort"])){
     $sort = $_POST["sort"];
@@ -144,12 +254,98 @@ if ($annhi != null){
 
 }
 
-//Filter by HBCU if selected
+//Filter by TRIBAL if selected
 if ($tribal != null){
 
     $SEARCH = $SEARCH . $tribal;
 
 }
+
+//Filter by AANAPII if selected
+if ($aanapii != null){
+
+    $SEARCH = $SEARCH . $aanapii;
+
+}
+
+//Filter by HSI if selected
+if ($hsi != null){
+
+    $SEARCH = $SEARCH . $hsi;
+
+}
+
+//Filter by NANTI if selected
+if ($nanti != null){
+
+    $SEARCH = $SEARCH . $nanti;
+
+}
+
+//Filter by MEN_ONLY if selected
+if ($men_only != null){
+
+    $SEARCH = $SEARCH . $men_only;
+
+}
+
+//Filter by WOMEN_ONLY if selected
+if ($women_only != null){
+
+    $SEARCH = $SEARCH . $women_only;
+
+}
+
+
+//Filter by HIGHEST_DEG if selected
+if ($highest_deg != null){
+
+    $SEARCH = $SEARCH . $highest_deg;
+
+}
+
+
+//SAT RANGE FILTER
+if ($satmin != null){
+
+    $SEARCH = $SEARCH . " AND SAT_AVG >= $satmin";
+
+}
+
+if ($satmax != null){
+
+    $SEARCH = $SEARCH . " AND SAT_AVG <= $satmax";
+
+}
+
+
+
+//TUITION FILTER
+
+if ($tuitionmin != null or $tuitionmax != null){
+    
+    if ($tuitionmin == null){
+
+        $SEARCH = $SEARCH . $tuitionstate . " <= $tuitionmax";
+
+    }
+    else if ($tuitionmax == null){
+
+        $SEARCH = $SEARCH . $tuitionstate . " >= $tuitionmin";
+
+
+    }
+    else{
+
+        $SEARCH = $SEARCH . $tuitionstate . " >= $tuitionmin" . $tuitionstate . " <= $tuitionmax";
+
+
+    }
+
+
+}
+
+
 
 // Sort by specific parameter if selected
 if ($sort != null){
