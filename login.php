@@ -51,6 +51,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             if( password_verify($password,$hash) ){
 
                 print("LOGIN SUCCESSFUL");
+				session_start();
+				
+				$_SESSION["uSER_ID"] = $user_info["USER_ID"];
+				$_SESSION["SAT_DATA"] = $user_info["SAT_SCORE"];
+				$_SESSION["USER_NAME"] = $user_info["USERNAME"];
 
             }
             else{
@@ -107,7 +112,7 @@ Login Below:<br>
   <input type="submit" value="LOG IN">
   <hr>
   <p>Need to create an account? </p><a href="register.php">Register</a>
-
+  <br><a href="index.php">Back to Start</a>
 
 </form>
 

@@ -397,7 +397,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
     <?php
 
     // on click return back to index.php/checklist (for now)
-    echo '<button onclick="window.location.href=\'index.php\';">Back to Checklist</button>';
+    echo '<button onclick="window.location.href=\'search.php\';">Back to Checklist</button>';
 
     echo("<table>");
     echo("<tr>");
