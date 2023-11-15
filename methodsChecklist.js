@@ -9,18 +9,24 @@ function clearChecklist() {
     window.location.reload();
 }
 
-
 // add college to checklist
-function addToChecklist(collegeName) {
+function addToChecklist(collegeName, completedTasks, totalTasks) {
     // update checklist, if none exists, set to empty array
     checklist = JSON.parse(localStorage.getItem('checklist')) || [];
     
+    //hardcoding now, Database too hard, I make things look better
+    // 😊😊😊😊😊 aka aaron do it pretty please! 😊😊😊😊😊
+    
     // check if already added
     if (!isCollegeIncluded(collegeName)) {
-        checklist.push(collegeName);
+        checklist.push({
+            name: collegeName,
+            completed_tasks: completedTasks,
+            total_tasks: totalTasks
+        });
     }
-    
-    // write to checklist (no need to refresh because checklist is on separate page)
+
+    // write to checklist (no need to refresh because checklist is on a separate page)
     localStorage.setItem('checklist', JSON.stringify(checklist));
 }
 
@@ -29,17 +35,19 @@ function removeFromChecklist(collegeName) {
     // update checklist, if none exists, set to empty array
     checklist = JSON.parse(localStorage.getItem('checklist')) || [];
     
-    // find index of given college, if exists remove from array
-
-    var index = checklist.indexOf(collegeName);
+    // find index of given college, if exists, remove from array
+    var index = checklist.findIndex(item => item.name === collegeName);
     if (index !== -1) {
         checklist.splice(index, 1);
+        
+        // write to checklist
+        localStorage.setItem('checklist', JSON.stringify(checklist));
+        
+        // update the displayed checklist on the page
+        displayList();
     }
-    
-    // write to checklist and refresh page
-    localStorage.setItem('checklist', JSON.stringify(checklist));
-    window.location.reload();
 }
+
 
 // check if college in list
 function isCollegeIncluded(collegeName){

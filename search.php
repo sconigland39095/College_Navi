@@ -181,8 +181,7 @@
     -->
 
     <h2>College Checklist</h2>
-    <script src= "methodsChecklist.js"></script>
-    <script src= "displayChecklist.js"></script>
+    <button onclick="window.location.href='checklist.php'">Go to Checklist</button>
 
 </body>
 

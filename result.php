@@ -435,7 +435,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
             echo("<td>" . $row["total_students"] . "</td>");
 
             // add button to end of row that passes in formatted: (name, city, state) to addToChecklist.
-            echo("<td><button onclick='addToChecklist(\"" . $row["name"] . " - " . $row["city"] . ", " . $row["state"] . "\")'>Add to Checklist</button></td>");
+            echo("<td><button onclick='addToChecklist(\"" . $row["name"] . " - " . $row["city"] . ", " . $row["state"] . "\", " . rand(0, 10) . ", 10)'>Add to Checklist</button></td>");
             
             echo("</tr>");
 
