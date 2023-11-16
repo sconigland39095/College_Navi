@@ -96,7 +96,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <html>
 <head>
 
-
+    <link rel="stylesheet" href="mainstyle.css">
 
 </head>
 <body>
@@ -104,6 +104,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <br>Hello, Welcome to College-Navi!<br>
 Login Below:<br>
 
+<div class="center">
 <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>" method="post">
   <label for="username">Username:</label><br>
   <input type="text" id="username" name="username" required><br>
@@ -115,7 +116,7 @@ Login Below:<br>
   <br><a href="index.php">Back to Start</a>
 
 </form>
-
+</div>
 
 
 

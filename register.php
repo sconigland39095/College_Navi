@@ -107,7 +107,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <html>
 <head>
-
+  <link rel="stylesheet" href="mainstyle.css">
 </head>
 <body>
 

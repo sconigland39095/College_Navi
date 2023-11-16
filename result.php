@@ -375,20 +375,8 @@ $RESULT = mysqli_query($conn,$SEARCH);
 <html>
     <head>
         <title>College-Navi</title>
+        <link rel="stylesheet" href="mainstyle.css">
         <script src = "methodsChecklist.js"> </script>
-    
-        <script>
-
-            function over(x){
-                x.style.backgroundColor = "lightgray";
-                x.style.cursor = "pointer";
-            }
-            function out(x){
-                x.style.backgroundColor = "white";
-
-            }
-
-        </script>
 
     </head>
 
@@ -397,7 +385,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
     <?php
 
     // on click return back to index.php/checklist (for now)
-    echo '<button onclick="window.location.href=\'search.php\';">Back to Checklist</button>';
+    echo '<button onclick="window.location.href=\'search.php\'">Back to Search</button>';
 
     echo("<table>");
     echo("<tr>");
@@ -426,7 +414,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
 
             echo("<tr>");
             // Sets basic events for mouseover and mouseout (defined in script above), Submits hiddern form containing school number to info.php when clicked
-            echo("<td onclick='document.getElementById($schoolid).submit()' onmouseover='over(this)' onmouseout='out(this)'>" . $row["name"] . "</td>");
+            echo("<td class='resultButton' onclick='document.getElementById($schoolid).submit()'>" . $row["name"] . "</td>");
             echo("<td>" . $row["city"] . "</td>");
             echo("<td>" . $row["state"] . "</td>");
             echo("<td><a href='http://$url'>$url</a></td>");

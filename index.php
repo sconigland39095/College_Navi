@@ -3,26 +3,21 @@
 <html>
 	<head>
 		<title>College-Navi-Start</title>
+		<link rel="stylesheet" href="mainstyle.css">
+
 	</head>
 	
 <body>
 
-	<h1><center>Welcome to College Navi!</center></h1>
+	<h1 style="text-align: center">Welcome to College Navi!</h1>
 
-	<form method= "post" action = "login.php">
-		<center>
-		<input type = "submit" id = "toLoginPage" value = "Log In/Sign Up" style = "color:green">
-		</center>
-		
-	</form>
 	
-	<form method= "post" action= "search.php">
-		<center>
-		<input type = "submit" id = "toSearchPage" value = "To College Search" style = "color:blue">
+	<button class="center" onclick="window.location.href = 'login.php' ">Log In/Register</button>
 	
-		</center>
-		
-	</form>
+	<br>
+
+	<button class="center" onclick="window.location.href = 'search.php' ">Begin College Search</button>
+
 	
 </body>
 

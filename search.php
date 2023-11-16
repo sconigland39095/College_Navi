@@ -7,6 +7,8 @@
 <html>
     <head>
         <title>College-Navi</title>
+        <link rel="stylesheet" href="mainstyle.css">
+
     </head>
 
 <body>
@@ -163,11 +165,11 @@
         <input type="number" id="tuitionmin" name="tuitionmin" min="0" max="100000" step="1000">
         <label for="tuitionmax">MAX:</label>
         <input type="number" id="tuitionmax" name="tuitionmax" min="0" max="100000" step="1000">
-
+        <br>
 
 
         <br>
-        <input type="submit" id="searchbutton" value="Search" style="color:green">
+        <input class="searchButton" type="submit" id="searchbutton" value="Search">
 
 
         <hr>

@@ -34,7 +34,7 @@ $schools = array_fill(0, 5, array_fill(0, 6, ""));
     /*
     $dbservername = "localhost";
     $dbusername = "root";
-    $dbpassword = "";
+$dbpassword = "";
 
     $conn = new mysqli($dbservername, $dbusername, $dbpassword);
 
