@@ -69,18 +69,29 @@ function addUser($username,$hash){
 
 
   // Add new user into user_data table
-  $sql = "INSERT INTO USER_DATA (USER_ID,USERNAME,P_HASH,SAT_SCORE) VALUES (DEFAULT,'$username','$hash',NULL)";
-  
+
+  $sql = "SELECT * FROM USER_DATA WHERE USERNAME = '$username'";
   $result = mysqli_query($conn,$sql);
 
+  if ($result->num_rows == 0){
 
-  if ($result == TRUE){
-    print("<br>User Created Successfully! <a href='login.php'>Click here to Login.</a><br>");
+    $sql = "INSERT INTO USER_DATA (USER_ID,USERNAME,P_HASH,SAT_SCORE) VALUES (DEFAULT,'$username','$hash',NULL)";
+
+    $result = mysqli_query($conn,$sql);
+
+
+    if ($result == TRUE){
+      print("<br>User Created Successfully! <a href='login.php'>Click here to Login.</a><br>");
+    }
+    else{
+      print("ERROR OCCURED, Please try again.");
+    }
+
   }
   else{
-    print("ERROR OCCURED, Please try again.");
+    print("ERROR: USERNAME TAKEN.\n");
   }
-  // NOTE: still need to add error checking so the site notifies a user if a certain username is already takes without crashing
+
 
   mysqli_close($conn);
 
