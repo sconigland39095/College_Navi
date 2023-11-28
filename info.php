@@ -34,14 +34,7 @@
 
 
     //  ID                      Unique id number[TBD if used elsewhwere]
-    //  NAME                    School Name
-    //  CITY                    City
-    //  STATE                   State
-    //  ZIP                     Zip Code
-    //  URL                     School Website
-    //  PRICE_URL               School's net price calculator page
-    //  PREDOMINANT_DEGREE      Predominant level of degree awarded by institution
-    //  HIGHEST_DEG             Highest level of degree awarded by institution
+    
     //
     //  HBCU                    Historically Black College/University [True/False]
     //  PBI                     Predominantly Black Institution [True/False]
@@ -53,73 +46,48 @@
     //  MEN_ONLY                Men-Only College [True/False]
     //  WOMEN_ONLY              Women-Only College [True/False]
 
-    //  ADM_RATE                Admission Rate
-    //  SAT_AVG                 Average SAT score of admitted students
     //                          
-    //  P_AAOR                  Percentage of degrees awarded in Agriculture, Agriculture Operations, And Related Sciences.
-    //  P_NRC                   Percentage of degrees awarded in Natural Resources And Conservation.
-    //  P_ARCH                  Percentage of degrees awarded in Architecture And Related Services.
-    //  P_AECG                  Percentage of degrees awarded in Area, Ethnic, Cultural, Gender, And Group Studies.
-    //  P_CMJR                  Percentage of degrees awarded in Communication, Journalism, And Related Programs.
-    //  P_COMM                  Percentage of degrees awarded in Communications Technologies/Technicians And Support Services.
-    //  P_CMSC                  Percentage of degrees awarded in Computer And Information Sciences And Support Services
-    //  P_PSCL                  Percentage of degrees awarded in Personal And Culinary Services
-    //  P_EDUC                  Percentage of degrees awarded in Education
-    //  P_ENGR                  Percentage of degrees awarded in Engineering
-    //  P_ENTC                  Percentage of degrees awarded in Engineering Technologies And Engineering-Related Fields
-    //  P_FLLL                  Percentage of degrees awarded in Foreign Languages, Literatures, And Linguistics
-    //  P_FCSC                  Percentage of degrees awarded in Family And Consumer Sciences/Human Sciences
-    //  P_LEGL                  Percentage of degrees awarded in Legal Professions And Studies
-    //  P_ENGL                  Percentage of degrees awarded in English Language And Literature/Letters
-    //  P_LAGH                  Percentage of degrees awarded in Liberal Arts And Sciences, General Studies And Humanities
-    //  P_LBRY                  Percentage of degrees awarded in Library Science
-    //  P_BIOL                  Percentage of degrees awarded in Biological And Biomedical Sciences
-    //  P_MTHS                  Percentage of degrees awarded in Mathematics And Statistics
-    //  P_MILT                  Percentage of degrees awarded in Military Technologies And Applied Sciences
-    //  P_INTR                  Percentage of degrees awarded in Multi/Interdisciplinary Studies
-    //  P_PRLF                  Percentage of degrees awarded in Parks, Recreation, Leisure, And Fitness Studies
-    //  P_PHRL                  Percentage of degrees awarded in Philosophy And Religious Studies
-    //  P_THEO                  Percentage of degrees awarded in Theology And Religious Vocations
-    //  P_PSCI                  Percentage of degrees awarded in Physical Sciences
-    //  P_STCH                  Percentage of degrees awarded in Science Technologies/Technicians
-    //  P_PSYC                  Percentage of degrees awarded in Psychology
-    //  P_HSLE                  Percentage of degrees awarded in Homeland Security, Law Enforcement, Firefighting And Related Protective Services
-    //  P_PASS                  Percentage of degrees awarded in Public Administration And Social Service Professions
-    //	P_SSCI                  Percentage of degrees awarded in Social Sciences
-    //  P_CNST	                Percentage of degrees awarded in Construction Trades
-    //  P_MECH	                Percentage of degrees awarded in Mechanic And Repair Technologies/Technicians
-    //  P_PREC   	            Percentage of degrees awarded in Precision Production
-    //  P_TRAN   	            Percentage of degrees awarded in Transportation And Materials Moving
-    //  P_ARTS      	        Percentage of degrees awarded in Visual And Performing Arts
-    //  P_HLTH       	        Percentage of degrees awarded in Health Professions And Related Programs
-    //  P_BUSN         	        Percentage of degrees awarded in Business, Management, Marketing, And Related Support Services
-    //  P_HIST          	    Percentage of degrees awarded in History.
-    //
-    //
-    //  NUM_UGDS                Total number of undergrads
-    //
-    //  UGDS_WHITE              Percentage of undergrads that are White
-    //  UGDS_BLACK              Percentage of undergrads that are Black
-    //  UGDS_HISP               Percentage of undergrads that are Hispanic
-    //  UGDS_ASIAN              Percentage of undergrads that are Asian
-    //  UGDS_AIAN               Percentage of undergrads that are American Indian/Alaska Native
-    //  UGDS_NHPI               Percentage of undergrads that are Native Hawaiian/Pacific Islander
-    //  UGDS_2MOR               Percentage of undergrads that are two or more races
-    //  UGDS_NRA                Percentage of undergrads that are non-resident aliens
-    //  UGDS_UNKN               Percentage of undergrads that race is unknown
-    //
-    //  TUITIONFEE_IN           In-state tuition and fees
-    //  TUITIONFEE_OUT          Out-of-state tuition and fees
-    //
-    //  GRAD_STUDENTS           Number of graduate students
-    //
-    //  TOTAL_STUDENTS          Number of undergrad+grad students
-    //
-    //  PERCENT_FEMALE          Percent of students that are female
+    //  P_AAOR                  Agriculture, Agriculture Operations, And Related Sciences
+    //  P_NRC                   Natural Resources And Conservation
+    //  P_ARCH                  Architecture And Related Services
+    //  P_AECG                  Area, Ethnic, Cultural, Gender, And Group Studies
+    //  P_CMJR                  Communication, Journalism, And Related Programs
+    //  P_COMM                  Communications Technologies/Technicians And Support Services
+    //  P_CMSC                  Computer And Information Sciences And Support Services
+    //  P_PSCL                  Personal And Culinary Services
+    //  P_EDUC                  Education
+    //  P_ENGR                  Engineering
+    //  P_ENTC                  Engineering Technologies And Engineering-Related Fields
+    //  P_FLLL                  Foreign Languages, Literatures, And Linguistics
+    //  P_FCSC                  Family And Consumer Sciences/Human Sciences
+    //  P_LEGL                  Legal Professions And Studies
+    //  P_ENGL                  English Language And Literature/Letters
+    //  P_LAGH                  Liberal Arts And Sciences, General Studies And Humanities
+    //  P_LBRY                  Library Science
+    //  P_BIOL                  Biological And Biomedical Sciences
+    //  P_MTHS                  Mathematics And Statistics
+    //  P_MILT                  Military Technologies And Applied Sciences
+    //  P_INTR                  Multi/Interdisciplinary Studies
+    //  P_PRLF                  Parks, Recreation, Leisure, And Fitness Studies
+    //  P_PHRL                  Philosophy And Religious Studies
+    //  P_THEO                  Theology And Religious Vocations
+    //  P_PSCI                  Physical Sciences
+    //  P_STCH                  Science Technologies/Technicians
+    //  P_PSYC                  Psychology
+    //  P_HSLE                  Homeland Security, Law Enforcement, Firefighting And Related Protective Services
+    //  P_PASS                  Public Administration And Social Service Professions
+    //	P_SSCI                  Social Sciences
+    //  P_CNST	                Construction Trades
+    //  P_MECH	                Mechanic And Repair Technologies/Technicians
+    //  P_PREC   	            Precision Production
+    //  P_TRAN   	            Transportation And Materials Moving
+    //  P_ARTS      	        Visual And Performing Arts
+    //  P_HLTH       	        Health Professions And Related Programs
+    //  P_BUSN         	        Business, Management, Marketing, And Related Support Services
+    //  P_HIST          	    History
     //
     //  RET_RATE                Retention Rate
     //  COMPL_RATE              Completion rate within 150% expected time to complete
-
 
 
     if($data->num_rows == 1){
@@ -214,9 +182,96 @@
         
         $RET_RATE = $data["RET_RATE"];
         $COMPL_RATE = $data["COMPL_RATE"];
+
+        
+        if ($TUITIONFEE_IN == NULL){
+            $TUITIONFEE_IN = "<b>N/A</b>";
+        }
+        if ($TUITIONFEE_OUT == NULL){
+            $TUITIONFEE_OUT = "<b>N/A</b>";
+        }
+        if ($SAT_AVG == NULL){
+            $SAT_AVG = "<b>N/A</b>";
+        }
+        if ($ADM_RATE == NULL){
+            $ADM_RATE = "<b>N/A</b>";
+        }
+        if ($PREDOMINANT_DEGREE == NULL){
+            $PREDOMINANT_DEGREE = "<b>N/A</b>";
+        }
+        if ($TOTAL_STUDENTS == NULL){
+            $TOTAL_STUDENTS = "<b>N/A</b>";
+        }
+        if ($COMPL_RATE == NULL){
+            $COMPL_RATE = "<b>N/A</b>";
+        }
+        if ($RET_RATE == NULL){
+            $RET_RATE = "<b>N/A</b>";
+        }
         
 
-        //print_r($data);
+
+        // Put all majors into an associative array which contains their name and percentage of degrees,
+        // then sort by highest value
+
+        $majors = array(
+
+            "Agriculture, Agriculture Operations, And Related Sciences" => $P_AAOR,
+            "Natural Resources And Conservation" => $P_NRC,
+            "Architecture And Related Services" => $P_ARCH,
+            "Area, Ethnic, Cultural, Gender, And Group Studies" => $P_AECG,
+            "Communication, Journalism, And Related Programs" => $P_CMJR,
+            "Communications Technologies/Technicians And Support Services" => $P_COMM,
+            "Computer And Information Sciences And Support Services" => $P_CMSC,
+            "Personal And Culinary Services" => $P_PSCL,
+            "Education" => $P_EDUC,
+            "Engineering" => $P_ENGR,
+            "Engineering Technologies And Engineering-Related Fields" => $P_ENTC,
+            "Foreign Languages, Literatures, And Linguistics" => $P_FLLL,
+            "Family And Consumer Sciences/Human Sciences" => $P_FCSC,
+            "Legal Professions And Studies" => $P_LEGL,
+            "English Language And Literature/Letters" => $P_ENGL,
+            "Liberal Arts And Sciences, General Studies And Humanities" => $P_LAGH,
+            "Library Science" => $P_LBRY,
+            "Biological And Biomedical Sciences" => $P_BIOL,
+            "Mathematics And Statistics" => $P_MTHS,
+            "Military Technologies And Applied Sciences" => $P_MILT,
+            "Multi/Interdisciplinary Studies" => $P_INTR,
+            "Parks, Recreation, Leisure, And Fitness Studies" => $P_PRLF,
+            "Philosophy And Religious Studies" => $P_PHRL,
+            "Theology And Religious Vocations" => $P_THEO,
+            "Physical Sciences" => $P_PSCI,
+            "Science Technologies/Technicians" => $P_STCH,
+            "Psychology" => $P_PSYC,
+            "Homeland Security, Law Enforcement, Firefighting And Related Protective Services" => $P_HSLE,
+            "Public Administration And Social Service Professions" => $P_PASS,
+            "Social Sciences" => $P_SSCI,
+            "Construction Trades" => $P_CNST,
+            "Mechanic And Repair Technologies/Technicians" => $P_MECH,
+            "Precision Production" => $P_PREC,
+            "Transportation And Materials Moving" => $P_TRAN,
+            "Visual And Performing Arts" => $P_ARTS,
+            "Health Professions And Related Programs" => $P_HLTH,
+            "Business, Management, Marketing, And Related Support Services" => $P_BUSN,
+            "History" => $P_HIST
+
+        );
+
+        arsort($majors);
+
+        // Seperate names of majors from values to pass each separate array to chart.js for labels and values
+
+        $sorted_major_names = array();
+        $sorted_major_nums = array();
+
+        foreach ($majors as $name => $num){
+
+            array_push($sorted_major_names,$name);
+            array_push($sorted_major_nums,($num * 100));
+
+        }
+
+    
 
 
     }
@@ -239,6 +294,13 @@
 
     <body>
 
+        <button onclick="history.back()">Back to Results</button>
+
+        <style>
+            h2,h3 {text-decoration: underline;}
+        </style>
+        
+
         <?php
 
             echo("<h1>$NAME</h1>");
@@ -249,24 +311,77 @@
 
         <h2>Basic Info</h2>
 
+            <p class="location_info"> <?php echo($CITY) ?>, <?php echo($STATE)?>  (<?php echo($ZIP) ?>) </p>
+            
+            <p class="link_info"> Institution Website: <a href=<?php echo("http://$URL") ?>><?php echo($URL) ?></a></p>
+            <p class="link_info"> Institution Cost-Calculator Webpage: <a href=<?php echo("http://$PRICE_URL") ?>><?php echo($PRICE_URL) ?></a></p>
 
-            <!-- city,state,zip,url,price_url, highest degree, predominant degree ,acceptance, avg_sat, total students , tuition[in/out]-->
+            <p>
+                Number of Students: <?php echo($TOTAL_STUDENTS) ?>
+            </p>
+
+            <p class="degree_info">
+                Predominant degree awarded by institution: <?php echo($PREDOMINANT_DEGREE); ?>
+                <br>
+                Highest degree awarded by institution: <?php echo($HIGHEST_DEG); ?>
+            </p>
+
+            <p class="admission_info">
+                Acceptance Rate: 
+                <?php 
+                    if (is_numeric($ADM_RATE)){
+                        echo("<b>" . ($ADM_RATE*100) . "%</b>"); 
+                    }
+                    else{
+                        echo($ADM_RATE);
+                    }
+                ?>
+            </p>
+
+            <p class="sat_info">
+                Average SAT Score for Admission: <?php echo($SAT_AVG); ?>
+            </p>
+
+            <p class="tuition_info">
+                In-State-Tuition: 
+                <?php 
+                    if (is_numeric($TUITIONFEE_IN)){
+                        echo("$" . number_format($TUITIONFEE_IN)); 
+                    }
+                    else{
+                        echo($TUITIONFEE_IN);
+                    }
+                ?>
+            </p>
+            <p class="tuition_info">
+                Out-Of-State-Tuition: 
+                <?php 
+                    if (is_numeric($TUITIONFEE_OUT)){
+                        echo("$" . number_format($TUITIONFEE_OUT)); 
+                    }
+                    else{
+                        echo($TUITIONFEE_OUT);
+                    }
+                ?>
+            </p>
+
+
 
 
         <hr>
 
 
 
-        <h2 class="center">Demographics</h2>
+        <h2 style="text-align: center">Demographics</h2>
 
-            <h3>By Race:</h3>
+            <h3>Students By Race (Percent):</h3>
 
-            <div id="container1" style="height: 400pxvh; width: 600px; position: left">
+            <div id="container1" style="height: 400px; width: 600px; position: center">
                 <canvas id="demographics"></canvas>
             </div>
 
             <script>
-
+            
                 var UGDS_WHITE = <?php echo($UGDS_WHITE); ?>;
                 var UGDS_BLACK = <?php echo($UGDS_BLACK); ?>;
                 var UGDS_HISP = <?php echo($UGDS_HISP); ?>;
@@ -276,14 +391,44 @@
                 var UGDS_2MOR = <?php echo($UGDS_2MOR); ?>;
                 var UGDS_NRA = <?php echo($UGDS_NRA); ?>;
                 var UGDS_UNKN = <?php echo($UGDS_UNKN); ?>;
-
+            
                 var categories = ["White","Black","Hispanic","Asian","American Indian/Alska Native","Native Hawaiian/Pacific Islander","Two or more Races","Non-resident aliens","Unknown"];
-
+            
                 var amounts = [UGDS_WHITE, UGDS_BLACK, UGDS_HISP, UGDS_ASIAN, UGDS_AIAN, UGDS_NHPI, UGDS_2MOR, UGDS_NRA, UGDS_UNKN];
-
+            
                 var colors = ["red","green","blue","orange","yellow","pink","grey","purple","black"];
-
+            
                 new Chart("demographics", {
+                  type: "pie",
+                  data: {
+                    labels: categories,
+                    datasets: [{backgroundColor: colors, data: amounts}]
+                  }
+                });
+            
+            </script>
+
+
+
+            <h3>Students By Gender (Percent):</h3>
+
+            <div id="container2" style="height: 400px; width: 600px; position: center">
+                <canvas id="gender"></canvas>
+            </div>
+            
+            <script>
+
+                var PERCENT_FEMALE = <?php echo($PERCENT_FEMALE); ?>;
+
+                var PERCENT_MALE = 100 - PERCENT_FEMALE;
+
+                var categories = ["Men","Women"];
+
+                var amounts = [PERCENT_MALE, PERCENT_FEMALE];
+
+                var colors = ["blue","pink"];
+
+                new Chart("gender", {
                   type: "pie",
                   data: {
                     labels: categories,
@@ -293,21 +438,107 @@
 
             </script>
 
-            <h3>By Gender:</h3>
-            <!-- men/women ratio -->
-
-        <hr>
-
-        <h2 class="center">Academics</h2>
-
-
-
-            <!-- undergrad/grad ratio //////////  most common majors  //////// retention + completion rates-->
 
 
 
 
         <hr>
+
+        <h2 style="text-align: center">Academics</h2>
+
+            <h3>Most Common Majors:</h3>
+
+            <h4>Top 3:</h4>
+
+            <?php
+
+                //display list of top 3 most awarded majors at selected college
+                for ($z = 0; $z < 3; $z++){
+
+                    echo("<h5>" . $sorted_major_names[$z] . ": " . $sorted_major_nums[$z] . "%</h5>");
+
+
+                }
+
+                //cut down list of majors to top 10 most awarded for chart below
+                $sorted_major_names = array_slice($sorted_major_names,0,10);
+                $sorted_major_nums = array_slice($sorted_major_nums,0,10);
+
+            ?>
+
+
+            <h4>Top 10:</h4>
+
+
+            <div id="container3" style="height: 400px; width: 800px; position: center">
+                <canvas id="majors"></canvas>
+            </div>
+            
+            <script>
+
+                var categories = <?php echo(json_encode($sorted_major_names)) ?>;
+
+                var amounts = <?php echo(json_encode($sorted_major_nums)) ?>;
+
+                new Chart("majors",
+                    {
+                        type: 'bar',
+                        data: {
+                            labels: categories,
+                            datasets: [{label: "Percent of students in major", backgroundColor: "orange", data: amounts}]
+                        }
+                    }
+                );
+
+
+            </script>
+
+
+
+            <h3>Number of Graduate and Undergraduate Students:</h3>
+
+            <div id="container4" style="height: 400px; width: 600px; position: center">
+                <canvas id="grad_undergrad"></canvas>
+            </div>
+            
+            <script>
+
+                var GRAD = <?php echo($GRAD_STUDENTS); ?>;
+                var UNDER = <?php echo($NUM_UGDS); ?>;
+
+                var categories = ["Graduate","Undergraduate"];
+
+                var amounts = [GRAD, UNDER];
+
+                var colors = ["brown","black"];
+
+                new Chart("grad_undergrad", {
+                  type: "pie",
+                  data: {
+                    labels: categories,
+                    datasets: [{backgroundColor: colors, data: amounts}]
+                  }
+                });
+
+            </script>
+
+
+            <h3>Retention/Completion Rates:</h3>
+
+            <?php
+
+
+                echo("<p>Retention Rate: " . ($RET_RATE*100) . "%</p>");
+                echo("<br>");
+                echo("<p>Completion Rate: " .($COMPL_RATE*100) . "%</p>");
+
+
+
+            ?>
+
+
+
+        
     
 
 

@@ -382,6 +382,12 @@ $RESULT = mysqli_query($conn,$SEARCH);
 
 <body>
     <!-- DISPLAY RESULTS FROM DATABASE IN A TABLE  -->
+
+    <style>
+        td {text-align: center;}
+    </style>
+
+
     <?php
 
     // on click return back to index.php/checklist (for now)
@@ -390,8 +396,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
     echo("<table>");
     echo("<tr>");
     echo("<th>Name</th>");
-    echo("<th>City</th>");
-    echo("<th>State</th>");
+    echo("<th>Location</th>");
     echo("<th>URL</th>");
     echo("<th>In State Tuition</th>");
     echo("<th>Out of State Tuition</th>");
@@ -415,8 +420,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
             echo("<tr>");
             // Sets basic events for mouseover and mouseout (defined in script above), Submits hiddern form containing school number to info.php when clicked
             echo("<td class='resultButton' onclick='document.getElementById($schoolid).submit()'>" . $row["name"] . "</td>");
-            echo("<td>" . $row["city"] . "</td>");
-            echo("<td>" . $row["state"] . "</td>");
+            echo("<td>" . $row["city"] . ", " . $row["state"] . "</td>");
             echo("<td><a href='http://$url'>$url</a></td>");
             echo("<td>" . $row["tuitionfee_in"] . "</td>");
             echo("<td>" . $row["tuitionfee_out"] . "</td>");
