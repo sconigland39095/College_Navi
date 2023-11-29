@@ -1,7 +1,8 @@
 <!--This is the start Page-->
-<?php session_start(); ?>
 <!--Website: http://localhost/College-Navi/index.php -->
 <!--Color Scheme: Calm Colors ~ Blue (#025999), Mint Green (#5fe88d), Grey (#6e7175)-->
+
+<?php session_start(); ?>
 
 <html>
 	<head>
