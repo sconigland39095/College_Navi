@@ -53,10 +53,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 print("LOGIN SUCCESSFUL");
 				session_start();
 				
-				$_SESSION["uSER_ID"] = $user_info["USER_ID"];
+				setcookie("kill", "false");
+				
+				$_SESSION["USER_ID"] = $user_info["USER_ID"];
 				$_SESSION["SAT_DATA"] = $user_info["SAT_SCORE"];
 				$_SESSION["USER_NAME"] = $user_info["USERNAME"];
-
+				
             }
             else{
                 print("ERROR: USERNAME OR PASSWORD INCORRECT");
