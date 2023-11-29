@@ -1,5 +1,6 @@
 
 <?php
+    session_start();
 
     //retrieve school id number from result page
     if (isset($_POST["schoolnum"])){
@@ -293,6 +294,25 @@
     </head>
 
     <body>
+
+        <header>
+            <!--  DISPLAYS LOGIN BUTTON IF NOT LOGGED IN AND LOGOUT BUTTON IF LOGGED IN  -->
+            <?php   
+            
+            if (isset($_SESSION['USERNAME'])){
+                print("Logged in as: " . $_SESSION['USERNAME']);
+                echo("<button class='logout' id='logoutbtn' onclick='window.location.href=\"logout.php\"'>Log Out</button><br><br><br><hr>");
+            }
+            else{
+                print("Log in to save schools and use checklist!");
+                echo("<button class='login' id='loginbtn' onclick='window.location.href=\"login.php\"'>Log In</button><br><br><br><hr>");
+            
+            }
+            
+            
+            ?>
+        </header>
+
 
         <button onclick="history.back()">Back to Results</button>
 

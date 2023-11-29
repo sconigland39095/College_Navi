@@ -1,6 +1,7 @@
 
 
 <?php
+session_start();
 
 // Registration page to add users to database or return error if user already exists.
 
@@ -117,11 +118,29 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
 <html>
+
 <head>
   <link rel="stylesheet" href="mainstyle.css">
 </head>
 <body>
 
+<header>
+        <!--  DISPLAYS LOGIN BUTTON IF NOT LOGGED IN AND LOGOUT BUTTON IF LOGGED IN  -->
+        <?php   
+        
+        if (isset($_SESSION['USERNAME'])){
+            print("Logged in as: " . $_SESSION['USERNAME']);
+            echo("<button class='logout' id='logoutbtn' onclick='window.location.href=\"logout.php\"'>Log Out</button><br><br><br><hr>");
+        }
+        else{
+            print("Log in to save schools and use checklist!");
+            echo("<button class='login' id='loginbtn' onclick='window.location.href=\"login.php\"'>Log In</button><br><br><br><hr>");
+
+        }
+        
+        
+        ?>
+</header>
 
 <br>Hello, Welcome to College-Navi!<br>
 Sign-Up Below:<br>

@@ -1,5 +1,6 @@
 
 <?php
+session_start();
 
 include_once("data.php");
 
@@ -51,11 +52,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             if( password_verify($password,$hash) ){
 
                 print("LOGIN SUCCESSFUL");
-				session_start();
+                
 				
-				$_SESSION["uSER_ID"] = $user_info["USER_ID"];
-				$_SESSION["SAT_DATA"] = $user_info["SAT_SCORE"];
-				$_SESSION["USER_NAME"] = $user_info["USERNAME"];
+				$_SESSION["USER_ID"] = $user_info["USER_ID"];
+				$_SESSION["SAT_SCORE"] = $user_info["SAT_SCORE"];
+				$_SESSION["USERNAME"] = $user_info["USERNAME"];
+
+                
 
             }
             else{
@@ -94,12 +97,30 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 
 <html>
+
 <head>
 
     <link rel="stylesheet" href="mainstyle.css">
 
 </head>
 <body>
+    <header>
+        <!--  DISPLAYS LOGIN BUTTON IF NOT LOGGED IN AND LOGOUT BUTTON IF LOGGED IN  -->
+        <?php   
+        
+        if (isset($_SESSION['USERNAME'])){
+            print("Logged in as: " . $_SESSION['USERNAME']);
+            echo("<button class='logout' id='logoutbtn' onclick='window.location.href=\"logout.php\"'>Log Out</button><br><br><br><hr>");
+        }
+        else{
+            print("Log in to save schools and use checklist!");
+            echo("<button class='login' id='loginbtn' onclick='window.location.href=\"login.php\"'>Log In</button><br><br><br><hr>");
+
+        }
+        
+        
+        ?>
+    </header>
 
 <br>Hello, Welcome to College-Navi!<br>
 Login Below:<br>

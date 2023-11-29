@@ -1,6 +1,14 @@
 <!--This is the start Page-->
+<!--Website: http://localhost/College-Navi/index.php -->
+<!--Color Scheme: Calm Colors ~ Blue (#025999), Mint Green (#5fe88d), Grey (#6e7175)-->
+<?php
+session_start();
+  
+
+?>
 
 <html>
+	
 	<head>
 		<title>College-Navi-Start</title>
 		<link rel="stylesheet" href="mainstyle.css">
@@ -8,7 +16,23 @@
 	</head>
 	
 <body>
+	<header>
+        <!--  DISPLAYS LOGIN BUTTON IF NOT LOGGED IN AND LOGOUT BUTTON IF LOGGED IN  -->
+        <?php   
+        
+        if (isset($_SESSION['USERNAME'])){
+            print("Logged in as: " . $_SESSION['USERNAME']);
+            echo("<button class='logout' id='logoutbtn' onclick='window.location.href=\"logout.php\"'>Log Out</button><br><br><br><hr>");
+        }
+        else{
+            print("Log in to save schools and use checklist!");
+            echo("<button class='login' id='loginbtn' onclick='window.location.href=\"login.php\"'>Log In</button><br><br><br><hr>");
 
+        }
+        
+        
+        ?>
+    </header>
 	<h1 style="text-align: center">Welcome to College Navi!</h1>
 
 	
