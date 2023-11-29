@@ -1,7 +1,4 @@
 <!--This is the start Page-->
-<?php session_start(); ?>
-<!--Website: http://localhost/College-Navi/index.php -->
-<!--Color Scheme: Calm Colors ~ Blue (#025999), Mint Green (#5fe88d), Grey (#6e7175)-->
 
 <html>
 	<head>
@@ -12,23 +9,6 @@
 	
 <body>
 
-	<?php
-		if(isset($_COOKIE["kill"])) {
-			if($_COOKIE["kill"] == true) {
-				session_destroy();
-			}	
-		}
-		
-		if(isset($_SESSION["SAT_DATA"])) {
-			print($_SESSION["SAT_DATA"]);
-		}
-		
-		else {
-			print("Nobody currently logged in");
-			
-		}
-	?>
-	
 	<h1 style="text-align: center">Welcome to College Navi!</h1>
 
 	

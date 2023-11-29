@@ -1,9 +1,6 @@
 <!--  MAIN PAGE USED FOR SEARCHING THROUGH DATA AND DISPLAYING RESULTS      -->
 
-<?php   
-session_start();
-include_once("data.php")  
-?>
+<?php   include_once("data.php")  ?>
 
 
 
@@ -16,19 +13,6 @@ include_once("data.php")
 
 <body>
 
-	<script> 
-		function endSession() {
-		document.cookie = "kill = true;";
-		window.location.href = "index.php";
-	}
-	</script>
-	
-	<?php
-		if($_SESSION) {
-			print("Welcome, " . $_SESSION["USER_NAME"]);
-		}
-	?>
-	
 	<div class ="header">
 		<form method="post" action ="index.php" align="right">
 			<br>
@@ -38,7 +22,6 @@ include_once("data.php")
 		
 		</form>
 	
-		<button onclick= "endSession()">Test Log Out</button>
 	</div>
 	
     <h2>College-Navi Search:</h2>
