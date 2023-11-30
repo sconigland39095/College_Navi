@@ -18,24 +18,6 @@ session_start();
 	</head>
 	
 <body>
-	<header>
-        <!--  DISPLAYS LOGIN BUTTON IF NOT LOGGED IN AND LOGOUT BUTTON IF LOGGED IN  -->
-        <?php   
-        
-        if (isset($_SESSION['USERNAME'])){
-            print("Logged in as: " . $_SESSION['USERNAME']);
-            echo("<button class='logout' id='logoutbtn' onclick='window.location.href=\"logout.php\"'>Log Out</button><br><br><br><hr>");
-        }
-        else{
-            print("Log in to save schools and use checklist!");
-            echo("<button class='login' id='loginbtn' onclick='window.location.href=\"login.php\"'>Log In</button><br><br><br><hr>");
-
-        }
-        
-        
-        ?>
-    </header>
-	
 	<!-- https://www.geeksforgeeks.org/how-to-call-php-function-on-the-click-of-a-button/ -->
 	<body style="text-align:center;"> 
 	<h1 style="text-align: center">Welcome to College Navi!</h1>
