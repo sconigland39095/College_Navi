@@ -79,6 +79,46 @@ button:hover {
 
 }
 
+button.login {
+
+    float: right;
+    padding: 10px;
+    border-radius: 5px;
+    color: white;
+    border: none;
+    background-color: blue;
+    font-size: 16px;
+    transition: background-color 0.1s ease-in-out;
+
+}
+
+button.login:hover {
+
+    background-color: skyblue;
+    cursor: pointer;
+
+}
+
+button.logout {
+
+    float: right;
+    padding: 10px;
+    border-radius: 5px;
+    color: white;
+    border: none;
+    background-color: maroon;
+    font-size: 16px;
+    transition: background-color 0.1s ease-in-out;
+
+}
+
+button.logout:hover {
+
+    background-color: red;
+    cursor: pointer;
+
+}
+
 .searchButton {
 
     padding: 20px;

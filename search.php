@@ -1,10 +1,17 @@
 <!--  MAIN PAGE USED FOR SEARCHING THROUGH DATA AND DISPLAYING RESULTS      -->
 
-<?php   include_once("data.php")  ?>
+<?php   
+
+include_once("data.php");
+
+
+session_start();
+?>
 
 
 
 <html>
+    
     <head>
         <title>College-Navi</title>
         <link rel="stylesheet" href="mainstyle.css">
@@ -13,16 +20,23 @@
 
 <body>
 
-	<div class ="header">
-		<form method="post" action ="index.php" align="right">
-			<br>
-			<input type = "submit" id = "toStartPage" value = "Log Out" style ="color:blue">
-	
-			<hr>
-		
-		</form>
-	
-	</div>
+    <header>
+        <!--  DISPLAYS LOGIN BUTTON IF NOT LOGGED IN AND LOGOUT BUTTON IF LOGGED IN  -->
+        <?php   
+        
+        if (isset($_SESSION['USERNAME'])){
+            print("Logged in as: " . $_SESSION['USERNAME']);
+            echo("<button class='logout' id='logoutbtn' onclick='window.location.href=\"logout.php\"'>Log Out</button><br><br><br><hr>");
+        }
+        else{
+            print("Log in to save schools and use checklist!");
+            echo("<button class='login' id='loginbtn' onclick='window.location.href=\"login.php\"'>Log In</button><br><br><br><hr>");
+
+        }
+        
+        
+        ?>
+    </header>
 	
     <h2>College-Navi Search:</h2>
 
