@@ -32,19 +32,20 @@ session_start();
 
         }
         
-        
+
         ?>
     </header>
 	
 	<!-- https://www.geeksforgeeks.org/how-to-call-php-function-on-the-click-of-a-button/ -->
 	<body style="text-align:center;"> 
 	<h1 style="text-align: center">Welcome to College Navi!</h1>
+    <img src='Images/College Navi Name - Standard.png'>
+
+    <br>
 
 	<!--<button class="center" onclick="window.location.href = 'login.php' ">Log In/Register</button>-->
 	<button class="startButton" onclick="window.location.href = 'login.php' ">Log In/Register</button>
-	
-	<br>
-
+    
 	<!--<button class="center" onclick="window.location.href = 'search.php' ">Begin College Search</button>-->
 	<button class="startButton" onclick="window.location.href = 'search.php' ">Begin College Search</button>
 	
