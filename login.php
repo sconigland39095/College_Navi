@@ -116,7 +116,13 @@ Login Below:<br>
   <input type="password" id="password" name="password" required><br>
   <input type="submit" value="LOG IN">
   <hr>
-  <p>Need to create an account? </p><a href="register.php">Register Here</a>
+  <!--Need to create an account?
+  <br>
+  <a href="register.php">Register Here</a>-->
+  <p1>Need to create an account?</p1>
+  <br>
+  <br>
+  <a href="register.php">Register Here</a>
   <br>
   <p></p><a href="index.php">Return To Start Page</a>
   
