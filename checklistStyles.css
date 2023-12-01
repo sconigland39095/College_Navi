@@ -1,3 +1,33 @@
+.imgLogo {
+    float: inline-start;
+}
+
+.navbar {
+    font-family: Arial, Helvetica, sans-serif;
+    float: left;
+    overflow: hidden;
+    background-color: black;
+    /*position: fixed;*/
+    top: 0;
+    width: 100%;
+}
+
+.navbar a {
+    float: left;
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 20px 25px;
+    margin: 1px;
+    text-decoration: none;
+    font-size: 30px;
+}
+
+.navbar a:hover {
+    /*background-color: blue;*/
+    color: lightgreen;
+}
+
 body {
     font-family: Segoe UI;
     margin: 20px;
@@ -88,41 +118,38 @@ li button:hover {
 }
 
 button.login {
-
     float: right;
     padding: 10px;
-    border-radius: 5px;
-    color: white;
+    /*so it doesn't cling to the edge of the bar*/
+    margin: 10px;
     border: none;
+    /*smooths box edges*/
+    border-radius: 10px;
+    color: white;
     background-color: blue;
-    font-size: 16px;
+    font-size: 30px;
     transition: background-color 0.1s ease-in-out;
-
 }
 
 button.login:hover {
-
     background-color: skyblue;
     cursor: pointer;
-
 }
 
 button.logout {
-
     float: right;
     padding: 10px;
-    border-radius: 5px;
+    /*so it doesn't cling to the edge of the bar*/
+    margin: 10px;
+    border-radius: 10px;
     color: white;
     border: none;
     background-color: maroon;
-    font-size: 16px;
+    font-size: 30px;
     transition: background-color 0.1s ease-in-out;
-
 }
 
 button.logout:hover {
-
     background-color: red;
     cursor: pointer;
-
 }

@@ -6,6 +6,36 @@
 
 }
 
+.imgLogo {
+    float: inline-start;
+}
+
+.navbar {
+    font-family: Arial, Helvetica, sans-serif;
+    float: left;
+    overflow: hidden;
+    background-color: black;
+    /*position: fixed;*/
+    top: 0;
+    width: 100%;
+}
+
+.navbar a {
+    float: left;
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 20px 25px;
+    margin: 1px;
+    text-decoration: none;
+    font-size: 30px;
+}
+
+.navbar a:hover {
+    /*background-color: blue;*/
+    color: lightgreen;
+}
+
 body {
 
     /*font-family: Segoe UI;*/
@@ -57,7 +87,6 @@ hr {
 
 /* Button Resize: https://stackoverflow.com/questions/11689427/resizing-a-button */
 button {
-
     padding: 10px;
     margin: 10px 0;
     background-color: #616cdf;
@@ -65,14 +94,11 @@ button {
     border: none;
     border-radius: 5px;
     transition: background-color 0.1s ease-in-out;
-
 }
 
 button:hover {
-
     cursor: pointer;
     background-color: #ffffff;
-
 }
 
 .startButton {
@@ -89,7 +115,6 @@ button:hover {
     /*for smoothing box edges (sharp [low] vs. curved [high])*/
     border-radius: 20px;
     transition: background-color 0.1s ease-in-out;
-
 }
 
 .startButton:hover {
@@ -99,47 +124,43 @@ button:hover {
 }
 
 button.login {
-
     float: right;
     padding: 10px;
-    border-radius: 5px;
-    color: white;
+    /*so it doesn't cling to the edge of the bar*/
+    margin: 10px;
     border: none;
+    /*smooths box edges*/
+    border-radius: 10px;
+    color: white;
     background-color: blue;
-    font-size: 16px;
+    font-size: 30px;
     transition: background-color 0.1s ease-in-out;
-
 }
 
 button.login:hover {
-
     background-color: skyblue;
     cursor: pointer;
-
 }
 
 button.logout {
-
     float: right;
     padding: 10px;
-    border-radius: 5px;
+    /*so it doesn't cling to the edge of the bar*/
+    margin: 10px;
+    border-radius: 10px;
     color: white;
     border: none;
     background-color: maroon;
-    font-size: 16px;
+    font-size: 30px;
     transition: background-color 0.1s ease-in-out;
-
 }
 
 button.logout:hover {
-
     background-color: red;
     cursor: pointer;
-
 }
 
 .searchButton {
-
     padding: 20px;
     border-radius: 5px;
     color: white;
@@ -147,28 +168,21 @@ button.logout:hover {
     background-color: limegreen;
     font-size: 16px;
     transition: background-color 0.1s ease-in-out;
-
 }
 
 .searchbutton:hover {
-
     background-color: lightgreen;
     cursor: pointer;
-
 }
 
 .resultButton {
-
     border-radius: 20px;
     border: none;
     background-color: rgb(178, 221, 236);
     padding: 10px;
-
 }
 
 .resultButton:hover {
-
     background-color: skyblue;
     cursor: pointer;
-
 }

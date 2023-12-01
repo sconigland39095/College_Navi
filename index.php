@@ -21,9 +21,20 @@ session_start();
     <img src='Images/College Navi Name - Standard.png'>
 
     <br>
+	<?php
+		// DISPLAYS LOGIN BUTTON IF NOT LOGGED IN AND LOGOUT BUTTON IF LOGGED IN
+		if (isset($_SESSION['USERNAME'])){
+			//print("Logged in as: " . $_SESSION['USERNAME']);
+			echo("<button class='startButton' id='logoutbtn' onclick='window.location.href=\"logout.php\"'>Log Out</button>");
+		}
+		else{
+			//print("Log in to save schools and use checklist!");
+			echo("<button class='startButton' id='loginbtn' onclick='window.location.href=\"login.php\"'>Log In / Register</button>");
 
+		}
+	?>
 	<!--<button class="center" onclick="window.location.href = 'login.php' ">Log In/Register</button>-->
-	<button class="startButton" onclick="window.location.href = 'login.php' ">Log In / Register</button>
+	<!--<button class="startButton" onclick="window.location.href = 'login.php' ">Log In / Register</button>-->
     
 	<!--<button class="center" onclick="window.location.href = 'search.php' ">Begin College Search</button>-->
 	<button class="startButton" onclick="window.location.href = 'search.php' ">Begin College Search</button>

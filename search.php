@@ -19,27 +19,36 @@ session_start();
     </head>
 
 <body>
-
     <header>
-        <!--  DISPLAYS LOGIN BUTTON IF NOT LOGGED IN AND LOGOUT BUTTON IF LOGGED IN  -->
-        <?php   
-        
-        if (isset($_SESSION['USERNAME'])){
-            print("Logged in as: " . $_SESSION['USERNAME']);
-            echo("<button class='logout' id='logoutbtn' onclick='window.location.href=\"logout.php\"'>Log Out</button><br><br><br><hr>");
-        }
-        else{
-            print("Log in to save schools and use checklist!");
-            echo("<button class='login' id='loginbtn' onclick='window.location.href=\"login.php\"'>Log In</button><br><br><br><hr>");
-
-        }
-        
-        
+        <!-- https://www.youtube.com/watch?v=-wwzb42wkME -->
+        <?php
+            $menu = array("index.php"=>"College Navi","checklist.php"=>"Application Checklist", "search.php"=>"College Search");
         ?>
+        <div class="navbar">
+        <!-- <img src='Images/College Navi Logo - Standard.png'> -->
+        <img class="imgLogo" src='Images/College Navi Logo 75x75.png'>
+        <?php
+            foreach($menu as $key => $val) {
+                echo("<a onclick='window.location.href = \"$key\"'>$val</a>");
+            }
+            
+            // DISPLAYS LOGIN BUTTON IF NOT LOGGED IN AND LOGOUT BUTTON IF LOGGED IN
+            if (isset($_SESSION['USERNAME'])){
+                print("Logged in as: " . $_SESSION['USERNAME']);
+                echo("<button class='logout' id='logoutbtn' onclick='window.location.href=\"logout.php\"'>Log Out</button>");
+            }
+            else{
+                print("Log in to save schools and use checklist!");
+                echo("<button class='login' id='loginbtn' onclick='window.location.href=\"login.php\"'>Log In</button>");
+    
+            }
+        ?>
+        </div>
     </header>
-	
-    <h2>College-Navi Search:</h2>
 
+    <br><br><br><br>
+    <h2>College-Navi Search:</h2>
+    
     <!--//////////////////   SEARCH FORM    ///////////////////////-->
     <form method="get" action="result.php">
 
