@@ -119,6 +119,7 @@ Login Below:<br>
   <!--Need to create an account?
   <br>
   <a href="register.php">Register Here</a>-->
+  <!-- <p class="p2">Need to create an account?</p> -->
   <p1>Need to create an account?</p1>
   <br>
   <br>

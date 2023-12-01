@@ -1,5 +1,6 @@
 <!--This is the start Page-->
 <!--Website: http://localhost/College-Navi/index.php -->
+<!-- Sydnee's Login: BunnyTest / Test -->
 <!--to update style: if you put that into your browser, 
 go there, hold control, push F5, do you see the old file or the new one?-->
 <!--Color Scheme: Calm Colors ~ Blue (#025999), Mint Green (#5fe88d), Grey (#6e7175)-->

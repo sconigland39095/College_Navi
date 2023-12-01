@@ -22,26 +22,31 @@ session_start();
     <header>
         <!-- https://www.youtube.com/watch?v=-wwzb42wkME -->
         <?php
-            $menu = array("index.php"=>"College Navi","checklist.php"=>"Application Checklist", "search.php"=>"College Search");
+            if (isset($_SESSION['USERNAME'])){
+                $menu = array("index.php"=>"College Navi","checklist.php"=>"Application Checklist", "search.php"=>"College Search");
+            }
+            else {
+                $menu = array("index.php"=>"College Navi", "search.php"=>"College Search");
+            }
         ?>
         <div class="navbar">
-        <!-- <img src='Images/College Navi Logo - Standard.png'> -->
-        <img class="imgLogo" src='Images/College Navi Logo 75x75.png'>
+        <a class="imgLogo" href="index.php" img src='Images/College Navi Logo 75x75.png'></a>
         <?php
             foreach($menu as $key => $val) {
                 echo("<a onclick='window.location.href = \"$key\"'>$val</a>");
             }
             
             // DISPLAYS LOGIN BUTTON IF NOT LOGGED IN AND LOGOUT BUTTON IF LOGGED IN
+            $user = "USERNAME";
             if (isset($_SESSION['USERNAME'])){
-                print("Logged in as: " . $_SESSION['USERNAME']);
+                //print("Logged in as: " . $_SESSION['USERNAME']);
                 echo("<button class='logout' id='logoutbtn' onclick='window.location.href=\"logout.php\"'>Log Out</button>");
+                echo("<p class=\"p2\">Logged in as:<br> <b>$_SESSION[$user]</b></p>");
             }
             else{
-                print("Log in to save schools and use checklist!");
                 echo("<button class='login' id='loginbtn' onclick='window.location.href=\"login.php\"'>Log In</button>");
-    
-            }
+                echo("<p class='p2'>Log In to <b>Save Schools</b> and<br> Use the <b>Application Checklist</b></p>");
+            }  
         ?>
         </div>
     </header>
@@ -194,9 +199,6 @@ session_start();
         <br>
         <input class="searchButton" type="submit" id="searchbutton" value="Search">
 
-
-        <hr>
-
     </form>
 
     <!-- 
@@ -204,10 +206,6 @@ session_start();
     // Will have to create containers for the search and for the checklist
     // AKA make look nice (boring)
     -->
-
-    <h2>College Checklist</h2>
-    <button onclick="window.location.href='checklist.php'">Go to Checklist</button>
-
 </body>
 
 <footer>
