@@ -9,8 +9,8 @@ session_start();
 ////// Receives and Validates data from search
 
 // NAME
-if (isset($_POST["schoolname"])){
-    $name = $_POST["schoolname"];
+if (isset($_GET["schoolname"])){
+    $name = $_GET["schoolname"];
 }
 else {
     $name = null;
@@ -18,8 +18,8 @@ else {
 
 
 // STATE
-if (isset($_POST["schoolstate"])){
-    $state = $_POST["schoolstate"];
+if (isset($_GET["schoolstate"])){
+    $state = $_GET["schoolstate"];
 }
 else {
     $state = null;
@@ -34,9 +34,9 @@ if ($state === "null"){
 
 // Demographic markers
 
-if (isset($_POST["hbcu"])){
+if (isset($_GET["hbcu"])){
 
-    $hbcu = $_POST["hbcu"];
+    $hbcu = $_GET["hbcu"];
 
 }
 else{
@@ -44,72 +44,72 @@ else{
 }
 
 
-if (isset($_POST["pbi"])){
+if (isset($_GET["pbi"])){
 
-    $pbi = $_POST["pbi"];
+    $pbi = $_GET["pbi"];
 
 }
 else{
     $pbi = null;
 }
 
-if (isset($_POST["annhi"])){
+if (isset($_GET["annhi"])){
 
-    $annhi = $_POST["annhi"];
+    $annhi = $_GET["annhi"];
 
 }
 else{
     $annhi = null;
 }
 
-if (isset($_POST["tribal"])){
+if (isset($_GET["tribal"])){
 
-    $tribal = $_POST["tribal"];
+    $tribal = $_GET["tribal"];
 
 }
 else{
     $tribal = null;
 }
 
-if (isset($_POST["aanapii"])){
+if (isset($_GET["aanapii"])){
 
-    $aanapii = $_POST["aanapii"];
+    $aanapii = $_GET["aanapii"];
 
 }
 else{
     $aanapii = null;
 }
 
-if (isset($_POST["hsi"])){
+if (isset($_GET["hsi"])){
 
-    $hsi = $_POST["hsi"];
+    $hsi = $_GET["hsi"];
 
 }
 else{
     $hsi = null;
 }
 
-if (isset($_POST["nanti"])){
+if (isset($_GET["nanti"])){
 
-    $nanti = $_POST["nanti"];
+    $nanti = $_GET["nanti"];
 
 }
 else{
     $nanti = null;
 }
 
-if (isset($_POST["men_only"])){
+if (isset($_GET["men_only"])){
 
-    $men_only = $_POST["men_only"];
+    $men_only = $_GET["men_only"];
 
 }
 else{
     $men_only = null;
 }
 
-if (isset($_POST["women_only"])){
+if (isset($_GET["women_only"])){
 
-    $women_only = $_POST["women_only"];
+    $women_only = $_GET["women_only"];
 
 }
 else{
@@ -119,9 +119,9 @@ else{
 
 
 //highest degree filter
-if (isset($_POST["highest_deg"])){
+if (isset($_GET["highest_deg"])){
 
-    $highest_deg = $_POST["highest_deg"];
+    $highest_deg = $_GET["highest_deg"];
 
 }
 else{
@@ -130,18 +130,18 @@ else{
 
 
 //SAT SCORE FILTER
-if (isset($_POST["satmin"])){
+if (isset($_GET["satmin"])){
 
-    $satmin = $_POST["satmin"];
+    $satmin = $_GET["satmin"];
 
 }
 else{
     $satmin = null;
 }
 
-if (isset($_POST["satmax"])){
+if (isset($_GET["satmax"])){
 
-    $satmax = $_POST["satmax"];
+    $satmax = $_GET["satmax"];
 
 }
 else{
@@ -151,27 +151,27 @@ else{
 
 //TUITION RANGE FILTER
 
-if (isset($_POST["tuitionstate"])){
+if (isset($_GET["tuitionstate"])){
 
-    $tuitionstate = $_POST["tuitionstate"];
+    $tuitionstate = $_GET["tuitionstate"];
 
 }
 else{
     $tuitionstate = null;
 }
 
-if (isset($_POST["tuitionmin"])){
+if (isset($_GET["tuitionmin"])){
 
-    $tuitionmin = $_POST["tuitionmin"];
+    $tuitionmin = $_GET["tuitionmin"];
 
 }
 else{
     $tuitionmin = null;
 }
 
-if (isset($_POST["tuitionmax"])){
+if (isset($_GET["tuitionmax"])){
 
-    $tuitionmax = $_POST["tuitionmax"];
+    $tuitionmax = $_GET["tuitionmax"];
 
 }
 else{
@@ -182,8 +182,8 @@ else{
 
 
 // SORT
-if (isset($_POST["sort"])){
-    $sort = $_POST["sort"];
+if (isset($_GET["sort"])){
+    $sort = $_GET["sort"];
 }
 else {
     $sort = null;
@@ -435,7 +435,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
 
             
             // Creates invisible form for each school named after their ID number and containing an input field with their id number
-            echo("<form id='$schoolid' action='info.php' method='post'>");
+            echo("<form id='$schoolid' action='info.php' method='get'>");
             echo("<input type='hidden' id='schoolnum' name='schoolnum' value='$schoolid'>");
             echo("</form>");
 

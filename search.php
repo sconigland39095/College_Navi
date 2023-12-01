@@ -41,7 +41,7 @@ session_start();
     <h2>College-Navi Search:</h2>
 
     <!--//////////////////   SEARCH FORM    ///////////////////////-->
-    <form method="post" action="result.php">
+    <form method="get" action="result.php">
 
         <label for="schoolname">School Name:</label>
         <input type="text" id="schoolname" name="schoolname">

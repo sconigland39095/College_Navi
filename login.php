@@ -51,14 +51,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             if( password_verify($password,$hash) ){
 
-                print("LOGIN SUCCESSFUL");
+                print("LOGIN SUCCESSFUL. Bringing You To Search Page...");
                 
 				
 				$_SESSION["USER_ID"] = $user_info["USER_ID"];
 				$_SESSION["SAT_SCORE"] = $user_info["SAT_SCORE"];
 				$_SESSION["USERNAME"] = $user_info["USERNAME"];
 
-                
+                header("refresh:2;url=search.php");
 
             }
             else{
@@ -104,23 +104,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 </head>
 <body>
-    <header>
-        <!--  DISPLAYS LOGIN BUTTON IF NOT LOGGED IN AND LOGOUT BUTTON IF LOGGED IN  -->
-        <?php   
-        
-        if (isset($_SESSION['USERNAME'])){
-            print("Logged in as: " . $_SESSION['USERNAME']);
-            echo("<button class='logout' id='logoutbtn' onclick='window.location.href=\"logout.php\"'>Log Out</button><br><br><br><hr>");
-        }
-        else{
-            print("Log in to save schools and use checklist!");
-            echo("<button class='login' id='loginbtn' onclick='window.location.href=\"login.php\"'>Log In</button><br><br><br><hr>");
-
-        }
-        
-        
-        ?>
-    </header>
 
 <br>Hello, Welcome to College-Navi!<br>
 Login Below:<br>
@@ -133,9 +116,10 @@ Login Below:<br>
   <input type="password" id="password" name="password" required><br>
   <input type="submit" value="LOG IN">
   <hr>
-  <p>Need to create an account? </p><a href="register.php">Register</a>
-  <br><a href="index.php">Back to Start</a>
-
+  <p>Need to create an account? </p><a href="register.php">Register Here</a>
+  <br>
+  <p></p><a href="index.php">Return To Start Page</a>
+  
 </form>
 </div>
 

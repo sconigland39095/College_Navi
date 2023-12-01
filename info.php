@@ -3,8 +3,8 @@
     session_start();
 
     //retrieve school id number from result page
-    if (isset($_POST["schoolnum"])){
-        $ID = $_POST["schoolnum"];
+    if (isset($_GET["schoolnum"])){
+        $ID = $_GET["schoolnum"];
     }
     else{
         $ID = null;
