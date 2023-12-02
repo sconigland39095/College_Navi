@@ -358,7 +358,7 @@ if ($sort != null){
 
 
 // Limit the output of the database to avoid slowing down the page
-$SEARCH = $SEARCH . " LIMIT 250";
+//$SEARCH = $SEARCH . " LIMIT 500";
 
 
 //print query statement for testing
@@ -424,6 +424,18 @@ $RESULT = mysqli_query($conn,$SEARCH);
     </style>
 
     <?php
+
+    $result_num = $RESULT->num_rows;
+
+
+    if ($result_num < 500){
+        echo("Showing " . $result_num . " results.");
+    }
+    else{
+        echo("Showing Top 500 of " . $result_num . " results.");
+    }
+    
+
     echo("<table>");
     echo("<tr>");
     echo("<th>Name</th>");
@@ -436,7 +448,8 @@ $RESULT = mysqli_query($conn,$SEARCH);
     echo("</tr>");
 
     if ($RESULT->num_rows > 0) {
-        while($row = $RESULT->fetch_assoc()) {
+        $index = 0;
+        while($row = $RESULT->fetch_assoc() and $index < 500) {
 
             $url = $row["url"];
 
@@ -462,7 +475,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
             
             echo("</tr>");
 
-            
+            $index++;
 
         }
     }

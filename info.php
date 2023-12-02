@@ -561,10 +561,19 @@
 
             <?php
 
+                if (is_numeric($RET_RATE)){
+                    echo("<p>Retention Rate: " . ($RET_RATE*100) . "%</p>"); 
+                }
+                else{
+                    echo("<p>Retention Rate: " . $RET_RATE);
+                }
 
-                echo("<p>Retention Rate: " . ($RET_RATE*100) . "%</p>");
-                echo("<br>");
-                echo("<p>Completion Rate: " .($COMPL_RATE*100) . "%</p>");
+                if (is_numeric($COMPL_RATE)){
+                    echo("<p>Completion Rate: " . ($COMPL_RATE*100) . "%</p>"); 
+                }
+                else{
+                    echo("<p>Completion Rate: " . $COMPL_RATE);
+                }
 
 
 
