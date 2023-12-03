@@ -47,6 +47,11 @@ body {
     background-color: rgb(234, 250, 255);
 }
 
+label {
+    font-family: 'Segoe UI';
+    font-size: 14px;
+}
+
 /*Footer - Text Grey*/
 p {
     color: #6e7175;
@@ -64,11 +69,6 @@ p {
     padding: 5px 0px;
     font-size: 15px;
     color: white;
-}
-
-label {
-    font-family: 'Segoe UI';
-    font-size: 14px;
 }
 
 /* straight line */
