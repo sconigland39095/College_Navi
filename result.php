@@ -422,19 +422,23 @@ $RESULT = mysqli_query($conn,$SEARCH);
         td {text-align: center;}
     </style>
 
+    <button style="float: left; margin-top: 20px; margin-right: 50px;" onclick='history.back()'>Back to Search</button>
+
     <?php
-    
     $result_num = $RESULT->num_rows;
 
     echo("<br><br><br><br><br>");
     if ($result_num < 500){
-        echo("Showing " . $result_num . " results.");
+        //echo("Showing " . $result_num . " results.");
+        echo("<p class='p1'> Showing $result_num results.</p>");
     }
     else{
-        echo("Showing Top 500 of " . $result_num . " results.");
+        //echo("Showing Top 500 of " . $result_num . " results.");
+        echo("<p class='p1'> Showing Top 500 of  $result_num results.</p>");
+        
     }
-    
-    echo("<div class='largeWhiteBox'>");
+
+    echo("<div class='largeWhiteBox2'>");
     echo("<table>");
     echo("<tr>");
     echo("<th>Name</th>");
@@ -488,6 +492,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
 </body>
 
 <footer>
+    <br><br>
     <hr>
     <p>All data used is provided by <a href="https://collegescorecard.ed.gov/data">College Scorecard.</a> Data last updated: 2022</p>
 </footer>
