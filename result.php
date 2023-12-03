@@ -388,10 +388,10 @@ $RESULT = mysqli_query($conn,$SEARCH);
         <!-- https://www.youtube.com/watch?v=-wwzb42wkME -->
         <?php
             if (isset($_SESSION['USERNAME'])){
-                $menu = array("index.php"=>"College Navi","checklist.php"=>"Application Checklist", "search.php"=>"College Search");
+                $menu = array("checklist.php"=>"Application Checklist", "search.php"=>"College Search");
             }
             else {
-                $menu = array("index.php"=>"College Navi", "search.php"=>"College Search");
+                $menu = array("search.php"=>"College Search");
             }
         ?>
         <div class="navbar">
@@ -427,7 +427,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
 
     $result_num = $RESULT->num_rows;
 
-
+    echo("<br><br><br><br><br>");
     if ($result_num < 500){
         echo("Showing " . $result_num . " results.");
     }

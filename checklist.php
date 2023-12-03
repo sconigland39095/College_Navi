@@ -15,11 +15,11 @@
         <!-- https://www.youtube.com/watch?v=-wwzb42wkME -->
         <?php
             if (isset($_SESSION['USERNAME'])){
-                $menu = array("index.php"=>"College Navi","checklist.php"=>"Application Checklist", "search.php"=>"College Search");
+                $menu = array("checklist.php"=>"Application Checklist", "search.php"=>"College Search");
             }
             // This should never be triggered here
             else {
-                $menu = array("index.php"=>"College Navi", "search.php"=>"College Search");
+                $menu = array("search.php"=>"College Search");
             }
         ?>
         <div class="navbar">
@@ -44,7 +44,7 @@
         </div>
     </header>
 
-    <br><br><br>
+    <br><br><br><br>
     <h2>College Checklist</h2>
     
     <div id="checklistContainer">
