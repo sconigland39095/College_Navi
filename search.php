@@ -42,20 +42,19 @@ session_start();
         ?>
         </div>
     </header>
-        <body style="overflow:hidden;">
+        <body style="overflow:hidden">
 
         <!--//////////////////   SEARCH FORM    ///////////////////////-->
         <!--<container class="left">-->
 
         <form method="get" action="result.php">
-            <h2>College Navi Search:</h2>
+            <h2>College Navi Search</h2>
             <div class="leftBox">
-
-            <label for="schoolname">School Name:</label>
+            
+            <label for="schoolname"><b>School Name:</b></label>
             <input type="text" id="schoolname" name="schoolname">
-            <br>
 
-            <label for="schoolstate">State:</label>
+            <label for="schoolstate"><span class="tab"></span><b>State:</b></label>
             <select name="schoolstate" id="schoolstate">
 
                 <option value="null">n/a</option>
@@ -111,9 +110,9 @@ session_start();
                 <option value="WY">Wyoming</option>
 
             </select>
-            <br>
+            <br><br>
 
-            <label for="sort">Sort By:</label>
+            <label for="sort"><b>Sort By:</b></label>
             <select name="sort" id="sort">
 
                 <option value="null">n/a</option>
@@ -126,39 +125,48 @@ session_start();
             
             </select>
 
-            <br>
-            <label for="hbcu"> Historically Black College/University</label>
+            <br><br>
+            <span class="tab"></span>
             <input type="checkbox" id="hbcu" name="hbcu" value=" AND HBCU = 1">
-            <br>
-            <label for="pbi"> Predominantly Black Institution</label>
+            <label for="hbcu"> Historically Black College/University</label>
+            <br><br>
+            <span class="tab"></span>
             <input type="checkbox" id="pbi" name="pbi" value=" AND PBI = 1">
-            <br>
-            <label for="annhi"> Alaska Native/Native Hawaiian-serving institution</label>
+            <label for="pbi"> Predominantly Black Institution</label>
+            <br><br>
+            <span class="tab"></span>
             <input type="checkbox" id="annhi" name="annhi" value=" AND ANNHI = 1">
-            <br>
-            <label for="tribal"> Tribal College/University</label>
+            <label for="annhi"> Alaska Native/Native Hawaiian-Serving Institution</label>
+            <br><br>
+            <span class="tab"></span>
             <input type="checkbox" id="tribal" name="tribal" value=" AND TRIBAL = 1">
-            <br>
-            <label for="aanapii"> Asian American/Native American/Pacific Islander-serving institution</label>
+            <label for="tribal"> Tribal College/University</label>
+            <br><br>
+            <span class="tab"></span>
             <input type="checkbox" id="aanapii" name="aanapii" value=" AND AANAPII = 1">
-            <br>
-            <label for="hsi"> Hispanic-serving institution</label>
+            <label for="aanapii"> Asian American/Native American/Pacific Islander-Serving Institution</label>
+            <br><br>
+            <span class="tab"></span>
             <input type="checkbox" id="hsi" name="hsi" value=" AND HSI = 1">
-            <br>
-            <label for="nanti"> Native American non-tribal institution</label>
+            <label for="hsi"> Hispanic-Serving Institution</label>
+            <br><br>
+            <span class="tab"></span>
             <input type="checkbox" id="nanti" name="nanti" value=" AND NANTI = 1">
-            <br>
-            <label for="men_only"> Men-Only College</label>
+            <label for="nanti"> Native American Non-Tribal Institution</label>
+            <br><br>
+            <span class="tab"></span>
             <input type="checkbox" id="men_only" name="men_only" value=" AND MEN_ONLY = 1">
-            <br>
-            <label for="women_only"> Women-Only College</label>
+            <label for="men_only"> Men-Only College</label>
+            <br><br>
+            <span class="tab"></span>
             <input type="checkbox" id="women_only" name="women_only" value=" AND WOMEN_ONLY = 1">
-            
+            <label for="women_only"> Women-Only College</label>
         </div> 
         
 
         <div class="rightBox">
-            <h4>Highest degree awarded:</h4>
+            <br>
+            <h4>Highest Degree Awarded:</h4>
             <input type="radio" id="certificate" name="highest_deg" value=" AND HIGHEST_DEG = 'CERTIFICATE'">
             <label for="certificate">Certificate</label>
             <br>
@@ -170,7 +178,8 @@ session_start();
             <br>
             <input type="radio" id="graduate" name="highest_deg" value=" AND HIGHEST_DEG = 'GRADUATE'">
             <label for="graduate">Graduate</label>
-            <br>
+            
+            <br><br><br><br>
 
             <h4>SAT Score Range:</h4>
             <label for="satmin">MIN:</label>
@@ -179,7 +188,8 @@ session_start();
             <input type="number" id="satmax" name="satmax" min="400" max="1600" step="50">
 
             
-            <br>
+            <br><br><br><br>
+
             <h4>Tuition:</h4>
             <label for="bachelors">In-State</label>
             <input type="radio" id="instate" name="tuitionstate" value=" AND TUITIONFEE_IN">
@@ -192,19 +202,11 @@ session_start();
             <input type="number" id="tuitionmin" name="tuitionmin" min="0" max="100000" step="1000">
             <label for="tuitionmax">MAX:</label>
             <input type="number" id="tuitionmax" name="tuitionmax" min="0" max="100000" step="1000">
-            <br>
         </div>
 
-            <br>
-            <input class="searchButton" type="submit" id="searchbutton" value="Search">
+            <input class="searchButton" type="submit" id="searchbutton" value="Search" style="margin-right: 30px;">
 
         </form>
-    
-    <!-- 
-    // Functionality for methods and displaying the checklist 
-    // Will have to create containers for the search and for the checklist
-    // AKA make look nice (boring)
-    -->
 </body>
 
 <footer>

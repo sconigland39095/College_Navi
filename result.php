@@ -383,7 +383,6 @@ $RESULT = mysqli_query($conn,$SEARCH);
     </head>
 
 <body>
-
     <header>
         <!-- https://www.youtube.com/watch?v=-wwzb42wkME -->
         <?php
@@ -418,13 +417,13 @@ $RESULT = mysqli_query($conn,$SEARCH);
 
 
     <!-- DISPLAY RESULTS FROM DATABASE IN A TABLE  -->
-
+    <body style="overflow: hidden;">
     <style>
         td {text-align: center;}
     </style>
 
     <?php
-
+    
     $result_num = $RESULT->num_rows;
 
     echo("<br><br><br><br><br>");
@@ -435,7 +434,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
         echo("Showing Top 500 of " . $result_num . " results.");
     }
     
-
+    echo("<div class='largeWhiteBox'>");
     echo("<table>");
     echo("<tr>");
     echo("<th>Name</th>");
@@ -483,14 +482,15 @@ $RESULT = mysqli_query($conn,$SEARCH);
     echo("</table>");
 
     $conn->close();
+    echo("</div>");
     ?>
 
 </body>
 
 <footer>
     <hr>
-    <p>All data used is provided by <a href="https://collegescorecard.ed.gov/data">College Scorecard.</a></p>
-    <p>Data last updated: 2022</p>
+    <p>All data used is provided by <a href="https://collegescorecard.ed.gov/data">College Scorecard.</a> Data last updated: 2022</p>
 </footer>
 
 </html>
+
