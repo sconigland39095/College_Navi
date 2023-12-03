@@ -82,8 +82,9 @@ input {
 button {
     float: left;
     background: #555;
-    padding: 10px 15px;
     color: white;
+    font-size: 14px;
+    padding: 10px 15px;
     border-radius: 5px;
     margin-left: 10px;
     border: none;

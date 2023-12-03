@@ -42,15 +42,16 @@ Login Below:<br>
         // CHECK THAT USERS TABLE EXISTS AND TRY TO FIND SPECIFIED USER, PROVIDE ERROR MESSAGE IF USER[OR TABLE] DOES NOT EXIST OR IF PASSWORD IS INCORRECT
         // CHECKS THAT TABLE EXISTS
         if ( mysqli_num_rows(mysqli_query($conn,"SHOW TABLES LIKE 'USER_DATA'")) == 0 ){
-
-            print("ERROR: NO USERS TABLE IN DATABASE.");
+            //print("ERROR: NO USERS TABLE IN DATABASE.");
+            echo("<p style='text-align: center'>ERROR: NO ACCOUNT CREATED</p>");
             
         }
         //CHECK THAT SPECIFIED USER EXISTS
         else if ( mysqli_num_rows(mysqli_query($conn,"SELECT * FROM USER_DATA")) != 0 ){
 
             if( mysqli_num_rows( mysqli_query($conn,"SELECT * FROM USER_DATA WHERE USERNAME = '$username'") ) == 0){
-                print("ERROR: USERNAME OR PASSWORD INCORRECT");
+                //print("ERROR: USERNAME OR PASSWORD INCORRECT");
+                echo("<p style='text-align: center'>ERROR: USERNAME OR PASSWORD INCORRECT</p>");
             }
             else{
 
@@ -74,7 +75,8 @@ Login Below:<br>
 
                 }
                 else{
-                    print("ERROR: USERNAME OR PASSWORD INCORRECT");
+                    //print("ERROR: USERNAME OR PASSWORD INCORRECT");
+                    echo("<p style='text-align: center'>ERROR: USERNAME OR PASSWORD INCORRECT</p>");
                 }
 
             }
@@ -102,7 +104,7 @@ Login Below:<br>
     <br>
 
     <!--<input type="submit" value="LOG IN">-->
-    <button type="submit" value="LOG IN">LOG IN</button>
+    <button type="submit" value="LOG IN">Log In</button>
     <br><br><br>
 
     <hr>
