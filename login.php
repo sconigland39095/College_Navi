@@ -43,7 +43,7 @@ Login Below:<br>
         // CHECKS THAT TABLE EXISTS
         if ( mysqli_num_rows(mysqli_query($conn,"SHOW TABLES LIKE 'USER_DATA'")) == 0 ){
             //print("ERROR: NO USERS TABLE IN DATABASE.");
-            echo("<p style='text-align: center'>ERROR: NO ACCOUNT CREATED</p>");
+            echo("<p style='text-align: center'><span style='color:red;'>ERROR</span>: No Account Created</p>");
             
         }
         //CHECK THAT SPECIFIED USER EXISTS
@@ -51,7 +51,7 @@ Login Below:<br>
 
             if( mysqli_num_rows( mysqli_query($conn,"SELECT * FROM USER_DATA WHERE USERNAME = '$username'") ) == 0){
                 //print("ERROR: USERNAME OR PASSWORD INCORRECT");
-                echo("<p style='text-align: center'>ERROR: USERNAME OR PASSWORD INCORRECT</p>");
+                echo("<p style='text-align: center'><span style='color:red;'>ERROR</span>: Username or Password Incorrect</p>");
             }
             else{
 
@@ -76,14 +76,15 @@ Login Below:<br>
                 }
                 else{
                     //print("ERROR: USERNAME OR PASSWORD INCORRECT");
-                    echo("<p style='text-align: center'>ERROR: USERNAME OR PASSWORD INCORRECT</p>");
+                    echo("<p style='text-align: center'><span style='color:red;'>ERROR</span>: Username or Password Incorrect</p>");
                 }
 
             }
 
         }
         else{
-            print("ERROR: NO USERS FOUND.");
+            //print("ERROR: NO USERS FOUND.");
+            echo("<p style='text-align: center'>ERROR: NO USERS FOUND</p>");
         }
 
         // CLOSE CONNECTION TO DATABASE

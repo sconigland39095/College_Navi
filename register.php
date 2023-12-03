@@ -90,18 +90,18 @@ Sign-Up Below:<br>-->
             //print("<br>User Created Successfully! Bringing you back to login page... <br>");
             echo("<p style='text-align: center'>User Created Successfully! Bringing You Back To Login Page...</p>");
           
-          header("refresh:2;url=login.php");
+            header("refresh:2;url=login.php");
           
           }
           else{
             //print("ERROR OCCURED, Please try again.");
-            echo("<p style='text-align: center'>ERROR OCCURED. Please try again.</p>");
+            echo("<p style='text-align: center'><span style='color:red;'>ERROR</span> OCCURED. Please try again.</p>");
           }
 
         }
         else{
           //print("ERROR: USERNAME TAKEN.\n");
-          echo("<p style='text-align: center'>ERROR: USERNAME TAKEN</p>");
+          echo("<p style='text-align: center'><span style='color:red;'>ERROR</span>: Username Taken</p>");
         }
 
 
