@@ -3,6 +3,7 @@
 <html>
 <head>
     <title>College-Navi</title>
+    <link rel="stylesheet" href="mainstyle.css">
     <script src = "methodsChecklist.js"> </script>
     
     <script>
@@ -54,8 +55,29 @@
     </header>
 
 
+<style>
+    td {text-align: center;}
+</style>
+
+<div class="leftCompare">
+<br>
+<b>Name:
+<br><br><br><br>
+State:
+<br><br><br><br>
+City:
+<br><br><br><br>
+In State Tuition:
+<br><br><br><br>
+Out of State Tuition:
+<br><br><br><br>
+Total # of Students:</b>
+</div>
+
+
 <?php
-$schools = array_fill(0, 5, array_fill(0, 6, ""));
+    //array to be filled with data from schools chosen for comparing
+    $schools = array_fill(0, 5, array_fill(0, 6, "testText"));
     $counter = 1;
     $index = 0;
     while ($counter <= 100) {
@@ -66,6 +88,8 @@ $schools = array_fill(0, 5, array_fill(0, 6, ""));
         }
         $counter = $counter + 1;
     }
+
+    //for re-retrieving data from database
     /*
     $dbservername = "localhost";
     $dbusername = "root";
@@ -82,53 +106,42 @@ $schools = array_fill(0, 5, array_fill(0, 6, ""));
 
     $line = "SELECT id,name,city,state,url,tuitionfee_in,tuitionfee_out,total_students FROM MAIN_DATA";
     */
-            
 
-
+    //modify width of boxes based on number of schools being compared
+    //$index = 3;
+    if ($index == 2) {
+        echo("<style>.rightCompare{width: 42%}</style>");
+    }
+    else if ($index == 3) {
+        echo("<style>.rightCompare{width: 28%}</style>");
+    }
+    else if ($index == 4) {
+        echo("<style>.rightCompare{width: 21%}</style>");
+    }
+    else if ($index == 5) {
+        echo("<style>.rightCompare{width: 17%}</style>");
+    }
 
     
-    echo("<table>");
-    $rownum = 0;
-    while ($rownum < 6) {
-        echo("<tr>");
-        $colnum = 0;
-        while ($colnum <= 5) {
-            if ($colnum == 0) {
-                if ($rownum == 0) {
-                    echo("<td>Name:</td>");
-                }
-                if ($rownum == 1) {
-                    echo("<td>State:</td>");
-                }
-                if ($rownum == 2) {
-                    echo("<td>City:</td>");
-                }
-                if ($rownum == 3) {
-                    echo("<td>In State Tuition:</td>");
-                }
-                if ($rownum == 4) {
-                    echo("<td>Out of State Tuition:</td>");
-                }
-                if ($rownum == 5) {
-                    echo("<td>Total Students:</td>");
-                }
-            }
-            else {
-                if ($rownum == 0) {
-                    echo("<th>" . $schools[$colnum-1][$rownum] . "</th>");
-                }
-                else {
-                    echo("<td>" . $schools[$colnum-1][$rownum] . "</td>");
-                }
-            }
-            $colnum = $colnum + 1;
+    //print data from each school in it's own column
+    //echo("<table>");
+    $colnum = 0;
+    while ($colnum < $index) {
+        echo("<div class='rightCompare'>");
+        //echo("<tr>");
+        $rownum = 0;
+        echo("<br>");
+        while ($rownum < 6) {
+            echo($schools[$colnum][$rownum] . "<br><br><br><br>");
+            $rownum = $rownum + 1;
         }
-        echo("</tr>");
-        $rownum = $rownum + 1;
+        //echo("</tr>");
+        echo("</div>");
+        $colnum = $colnum + 1;
     }
-    echo("</table>");
+    //echo("</table>");
+    echo("</div>");
 ?>
-
 </body>
 
 <footer>
