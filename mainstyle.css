@@ -277,3 +277,33 @@ button.logout:hover {
     background-color: skyblue;
     cursor: pointer;
 }
+
+.leftCompare {
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    float: left;
+    overflow: auto;
+    background-color: rgb(255, 255, 255);
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border-radius: 20px;
+    width: 15%;
+    height: 80%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.rightCompare {
+    font-family: Arial, Helvetica, sans-serf;
+    text-align: center;
+    float: right;
+    overflow: auto;
+    background-color: rgb(255, 255, 255);
+    margin-top: 10px;
+    margin-bottom: 10px;
+    margin-left: 4px;
+    border-radius: 20px;
+    //padding: 10px;
+    width: 85%;
+    height: 80%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
