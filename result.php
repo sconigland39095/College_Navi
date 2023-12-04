@@ -422,7 +422,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
         td {text-align: center;}
     </style>
 
-    <button style="float: left; margin-top: 20px; margin-right: 50px;" onclick='history.back()'>Back to Search</button>
+    <button style="float: left; margin-top: 20px; margin-right: 50px;" onclick='window.location.href = "search.php"'>Back to Search</button>
 
     <?php
     $result_num = $RESULT->num_rows;
@@ -473,9 +473,24 @@ $RESULT = mysqli_query($conn,$SEARCH);
             echo("<td>" . $row["tuitionfee_out"] . "</td>");
             echo("<td>" . $row["total_students"] . "</td>");
 
-            // add button to end of row that passes in formatted: (name, city, state) to addToChecklist.
-            echo("<td><button onclick='addToChecklist(\"" . $row["name"] . " - " . $row["city"] . ", " . $row["state"] . "\", " . rand(0, 10) . ", 10)'>Add to Checklist</button></td>");
+            // create hidden form for adding schools to SAVED_SCHOOLES
+            echo("<form id='$schoolid-add' action='addSchool.php' method='get'>");
+            echo("<input type='hidden' id='schoolnum-add' name='schoolnumADD' value='$schoolid'>");
+            $userid = $_SESSION["USER_ID"];
+            echo("<input type='hidden' id='userid-add' name='useridADD' value='$userid'>");
+            echo("</form>");
             
+            // check if the school has been added            
+            $sqlCheck = "SELECT * FROM SAVED_SCHOOLS WHERE USER_ID = $userid AND SCHOOL_ID = $schoolid";
+            $resultCheck = mysqli_query($conn, $sqlCheck);
+
+            // if it hasn't add it
+            if ($resultCheck->num_rows === 0) {
+                echo("<td><button onclick=\"document.getElementById('$schoolid-add').submit()\">Add to Checklist</button></td>");
+            }else{
+            // if it has, draw the button green
+                echo("<td><button id=added onclick=\"document.getElementById('$schoolid-add').submit()\">Add to Checklist</button></td>");
+            }
             echo("</tr>");
 
             $index++;

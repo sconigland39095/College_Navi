@@ -277,3 +277,8 @@ button.logout:hover {
     background-color: skyblue;
     cursor: pointer;
 }
+
+/* green color for added button */
+#added {
+    background-color: green;
+}

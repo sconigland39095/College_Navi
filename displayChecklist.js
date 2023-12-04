@@ -2,31 +2,38 @@ function createListItem(college) {
     // create a new listItem
     var listItem = document.createElement('li');
     listItem.className = 'college-item';
-    listItem.innerHTML = `${college.name} (Completed: ${college.completed_tasks}/${college.total_tasks})`;
+
+    // Create a header element within the listItem
+    var header = document.createElement('div');
+    header.className = 'list-item-header';
+
+    if (college.isApplied == 1) {
+        listItem.classList.add('completed');
+    }
+
+    header.innerHTML = `${college.name}, Status: ${college.isApplied == 1 ? 'COMPLETED' : 'INCOMPLETE'}`;
 
     // create the dropdown section and append it to the listItem
-    var dropdownContent = createDropdownContent(college);
-    var separator = createSeparator();
-    0
-    listItem.appendChild(separator);
+    var dropdownContent = createDropdownContent(college, listItem);
+
+    listItem.appendChild(header); // Append the header to the listItem
     listItem.appendChild(dropdownContent);
 
-    // create the remove button and append it to the listItem
-    var removeButton = createRemoveButton(college.name);
-    listItem.appendChild(removeButton);
+    // click hides and shows dropdown
+    listItem.addEventListener('click', function (event) {
+        var headerBoundingBox = header.getBoundingClientRect();
+        var clickX = event.clientX - headerBoundingBox.left;
+        var clickY = event.clientY - headerBoundingBox.top;
 
-    // add a click event that will toggle the visibility of the dropdown
-    listItem.addEventListener('click', function () {
-        toggleDropdown(dropdownContent, separator);
+        if (clickX >= 0 && clickX <= headerBoundingBox.width && clickY >= 0 && clickY <= headerBoundingBox.height) {
+            toggleDropdown(dropdownContent);
+        }
     });
-
-    // create the completetion doughnut chart
-    createDoughnutChart(college, listItem);
 
     return listItem;
 }
 
-function createDropdownContent(college) {
+function createDropdownContent(college, listItem) {
     // create the dropdown div
     var dropdownContent = document.createElement('div');
     dropdownContent.className = 'dropdown-content';
@@ -38,7 +45,7 @@ function createDropdownContent(college) {
 
     // create the text container and the chart container
     var textContainer = createTextContainer(college);
-    var chartContainer = createChartContainer(college);
+    var chartContainer = createChartContainer(college, listItem);
 
     // append both to their parent container
     textAndChartContainer.appendChild(textContainer);
@@ -50,102 +57,87 @@ function createDropdownContent(college) {
     return dropdownContent;
 }
 
-// does not currenlty use the given college, because that data does not exist yet
+
 function createTextContainer(college) {
     // create the text container
     var textContainer = document.createElement('div');
     textContainer.className = 'text-container';
+    textContainer.style.width = '75%';
 
     // display the current task
-    var currentTaskLabel = document.createElement('p');
-    currentTaskLabel.textContent = 'Current Task: <CURRENT TASK>';
+    var currentTaskLabel = document.createElement('h2');
+    currentTaskLabel.textContent = `Apply to ${college.name}`;
 
-    // display the information pertaining to your currnet step
+    var collegeURL = document.createElement('a');
+    collegeURL.href = `https://${college.url}`;
+    collegeURL.textContent = college.url;
+    collegeURL.style.display = 'block';
+
     var collegeText = document.createElement('p');
-    collegeText.textContent = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.';
+    collegeText.textContent = "Use the institution link above, or see if it's on CommonApp. Once you're done, come back here and document your progress!";
 
     // append text to container
     textContainer.appendChild(currentTaskLabel);
+    textContainer.appendChild(collegeURL);
     textContainer.appendChild(collegeText);
 
     return textContainer;
 }
 
-function createChartContainer(college) {
+
+function createChartContainer(college, listItem) {
     // create chart container
     var chartContainer = document.createElement('div');
     chartContainer.className = 'chart-container';
+    chartContainer.style.width = '25%';
+    chartContainer.id = `chartContainer-${college.schoolID}`;
 
     // create chart canvas
     var chartCanvas = document.createElement('canvas');
     chartContainer.appendChild(chartCanvas);
 
-    // create percentage at bottom of chart
-    var percentageLabel = document.createElement('div');
-    percentageLabel.className = 'percentage-label';
-    percentageLabel.textContent = calculatePercentage(college.completed_tasks, college.total_tasks) + '%';
-
-    chartContainer.appendChild(percentageLabel);
-
     return chartContainer;
 }
 
-function createSeparator() {
-    // add separator between college name and dropdown content
-    var separator = document.createElement('hr');
-    separator.className = 'dropdown-separator';
-    separator.style.display = 'none';
-    return separator;
-}
 
-function createRemoveButton(collegeName) {
-    // add remove button to remove college from list
-    var removeButton = document.createElement('button');
-    removeButton.textContent = 'Remove';
-    removeButton.onclick = function (event) {
-        event.stopPropagation();
-        removeFromChecklist(collegeName);
-    };
-    return removeButton;
-}
-
-function createDoughnutChart(college, listItem) {
-    var chartCanvas = listItem.querySelector('.chart-container canvas');
-
-    new Chart(chartCanvas.getContext('2d'), {
-        type: 'doughnut',
-        data: {
-            datasets: [{
-                data: [college.completed_tasks, college.total_tasks - college.completed_tasks],
-                backgroundColor: ['#56b95d', '#7a7a7a'], // [filled: green], [background: gray]
-            }]
-        },
-        options: {
-            cutoutPercentage: 70,
-        }
-    });
-}
-
-function displayList() {
+function clearList() {
     // find the checklist element and clear the existing contents
     var checklistElement = document.getElementById('checklist');
     checklistElement.innerHTML = '';
-
-    // for each college, create a a new list item then append it to the checklist
-    checklist.forEach(function (college) {
-        var listItem = createListItem(college);
-        checklistElement.appendChild(listItem);
-    });
 }
 
-function toggleDropdown(dropdownContent, separator) {
+function toggleDropdown(dropdownContent) {
     dropdownContent.style.display = (dropdownContent.style.display === 'block') ? 'none' : 'block';
-    separator.style.display = (dropdownContent.style.display === 'block') ? 'block' : 'none';
 }
 
-function calculatePercentage(completed, total) {
-    return Math.round((completed / total) * 100);
-}
 
 // display college list
-displayList();
+function displayCollege(collegeName, collegeURL, isCompleted, schoolNum){
+    //college object
+    var college = {
+        name: collegeName,
+        url: collegeURL,
+        isApplied: isCompleted,
+        schoolID: schoolNum
+    };
+
+    var checklistElement = document.getElementById('checklist');
+    var listItem = createListItem(college);
+    checklistElement.appendChild(listItem);
+}
+
+function displayProgress(completed, total){
+    var schoolTitleElement = document.getElementById('schoolChecklist');
+    var titleElement = document.getElementById('mainTitle');
+    var newTextElement = document.createElement('h3');
+
+    if(total != 0){
+        newTextElement.textContent = `School Checklist ${completed} / ${total}`;
+    
+    }else{
+        newTextElement.textContent = `School Checklist 0%`
+    }
+    schoolTitleElement.insertBefore(newTextElement, schoolTitleElement.firstChild);
+}
+
+clearList();

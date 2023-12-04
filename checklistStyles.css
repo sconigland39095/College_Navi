@@ -72,31 +72,20 @@ label {
 
 /* straight line */
 hr {
-    /*border-radius: 10px;*/
-    border: 1px solid white;
+    border: 1px;
     height: 1px;
-    /*color: white;*/
-    background-color: white;
+    background-color: rgb(0, 0, 0);
 }
 
 h1 {
-    font-family: Arial, Helvetica, sans-serif;
-    /*font-size: 56px;*/
     font-size: 80px;
-    margin: 1px;
     color: #025999;
 }
 
 h2 {
+    text-align: center;
     color: #333;
-    text-align: center;
     font-size: 40px;
-    /*
-    color: black;
-    text-align: center;
-    font-size: 40px;
-    margin-top: 10px;
-    margin-bottom: 10px;*/
 }
 
 /* any button */
@@ -112,7 +101,7 @@ button {
 }
 
 button:hover {
-    background-color: #393f83;
+    background-color: #025999;
 }
 
 ul {
@@ -121,60 +110,38 @@ ul {
 }
 
 li {
-    margin-bottom: 20px;
+    margin: 20px auto;
+    max-width: 1000px;
     background-color: white;
-    padding: 15px;
-    border-radius: 8px;
+    padding: 20px;
+    border-radius: 16px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     transition: transform 0.3s ease-in-out, background-color 0.3s ease-in-out;
     position: relative;
 }
 
-li:hover {
-    background-color: #eee;
-}
-
-/* any button inside a list, will need to be more specific in future */
 li button {
-    background-color: #ff0000;
-    color: white;
-    border: none;
     border-radius: 3px;
-    cursor: pointer;
-    transition: background-color;
     position: absolute;
     top: 33%;
     right: 20px;
     transform: translate(0, -50%);
 }
 
-li button:hover {
-    background-color: #aa0000;
-}
-
 .text-and-chart-container {
     display: flex;
-    width: 100%; 
+    align-items: center;
 }
 
-.text-container {
-    width: 50%; 
-    padding-right: 10px; 
+#remove-button {
+    background-color: red;
+    padding: 10px 15px;
+    /* Place below the complete button */
+    margin-top: 50px;
 }
 
-.chart-container {
-    width: 150px;
-    height: 150px;
-    position: absolute;
-    top: 55%;
-    right: 150px;
-    transform: translate(0, -50%);
-}
-
-.percentage-label {
-    text-align: center;
-    font-size: 14px;
-    color: #333;
+#remove-button:hover {
+    background-color: rgb(153, 0, 0); /* Darker blue on hover */
 }
 
 button.login {
@@ -212,4 +179,56 @@ button.logout {
 button.logout:hover {
     background-color: rgb(255, 71, 71);
     cursor: pointer;
+}
+
+.list-item-header {
+    padding: 15px;
+    background-color: #3498db;
+    color: #ffffff;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.list-item-header:hover {
+    background-color: #2980b9;
+}
+
+.college-item.completed .list-item-header,
+.college-item.completed button{
+    background-color: green;
+}
+
+.college-item.completed button:hover,
+.college-item.completed .list-item-header:hover {
+    background-color: rgb(0, 90, 0);
+}
+
+.dropdown-content {
+    display: none;
+    position: relative;
+    background-color: #f1f1f1;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    border: 1px solid #ccc; /* Add this line to add a border */
+    z-index: 1;
+    padding: 20px;
+}
+
+/* link */
+.dropdown-content a {
+    color: rgb(33, 83, 221);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover {
+    background-color: #ddd;
+}
+
+/* Completed task */
+.complete {
+    background-color: green;
+    color: white;
 }
