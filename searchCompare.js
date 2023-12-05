@@ -3,8 +3,6 @@ function setComp(name, id) {
     d.setTime(d.getTime() + (60*60*1000));
     let expires = "expires="+ d.toUTCString();
     document.cookie = name + "=" + id + ";path=/";
-    document.getElementById("compSubmit").style.backgroundColor = "#000000";
-
 }
 
 function listCookies() {

@@ -428,7 +428,10 @@ $RESULT = mysqli_query($conn,$SEARCH);
         for (var i = 1; i <= theCookies.length; i++) {
             var name = theCookies[i-1];
             var temp = name.split('=')[0];
-            document.cookie = name + "=; expires=" + new Date + ";path=/";
+            if(temp != 'PHPSESSID'){
+                document.cookie = name + "=; expires=" + new Date + ";path=/";
+            }
+            
         }
     </script>
 
@@ -485,28 +488,54 @@ $RESULT = mysqli_query($conn,$SEARCH);
             echo("<td>" . $row["total_students"] . "</td>");
 
             // create hidden form for adding schools to SAVED_SCHOOLES
-            echo("<form id='$schoolid-add' action='addSchool.php' method='get'>");
-            echo("<input type='hidden' id='schoolnum-add' name='schoolnumADD' value='$schoolid'>");
-            $userid = $_SESSION["USER_ID"];
-            echo("<input type='hidden' id='userid-add' name='useridADD' value='$userid'>");
-            echo("</form>");
-            
-            // check if the school has been added            
-            $sqlCheck = "SELECT * FROM SAVED_SCHOOLS WHERE USER_ID = $userid AND SCHOOL_ID = $schoolid";
-            $resultCheck = mysqli_query($conn, $sqlCheck);
+            if (isset( $_SESSION["USER_ID"])){
+                $userid = $_SESSION["USER_ID"];
 
-            // if it hasn't add it
-            if ($resultCheck->num_rows === 0) {
-                echo("<td><button onclick=\"document.getElementById('$schoolid-add').submit()\">Add to Checklist</button></td>");
+
+                echo("<form id='$schoolid-add' action='addSchool.php' method='get'>");
+                echo("<input type='hidden' id='schoolnum-add' name='schoolnumADD' value='$schoolid'>");
+
+
+                echo("<input type='hidden' id='userid-add' name='useridADD' value='$userid'>");
+                echo("</form>");
+                
+                // check if the school has been added            
+                $sqlCheck = "SELECT * FROM SAVED_SCHOOLS WHERE USER_ID = $userid AND SCHOOL_ID = $schoolid";
+                $resultCheck = mysqli_query($conn, $sqlCheck);
+
+
+                
+                // if it hasn't add it
+                if ($resultCheck->num_rows === 0) {
+                    echo("<td><button onclick=\"document.getElementById('$schoolid-add').submit()\">Add to Checklist</button></td>");
+                }else{
+                // if it has, draw the button green
+                    echo("<td><button id=added onclick=\"document.getElementById('$schoolid-add').submit()\">Add to Checklist</button></td>");
+                }
+                
+
+
+
+
+
             }else{
-            // if it has, draw the button green
-                echo("<td><button id=added onclick=\"document.getElementById('$schoolid-add').submit()\">Add to Checklist</button></td>");
+                if ($index == 0){
+                    echo("<td>Login to use Checklist</td>");
+                }
+                else{
+                    echo("<td></td>");
+                }
+
             }
-            echo("</tr>");
+            
+            
+            
 
             //checkbox to save compare cookies
             $name = $row["name"];
             echo("<td><input type='checkbox' name='setComp' onclick=\"setComp('$name', '$schoolid')\"></input></td>");
+
+            echo("</tr>");
 
             $index++;
 
