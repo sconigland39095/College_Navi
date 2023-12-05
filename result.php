@@ -422,6 +422,16 @@ $RESULT = mysqli_query($conn,$SEARCH);
         td {text-align: center;}
     </style>
 
+    <script src="searchCompare.js"></script>
+    <script>
+        var theCookies = document.cookie.split(';');
+        for (var i = 1; i <= theCookies.length; i++) {
+            var name = theCookies[i-1];
+            var temp = name.split('=')[0];
+            document.cookie = name + "=; expires=" + new Date + ";path=/";
+        }
+    </script>
+
     <button style="float: left; margin-top: 20px; margin-right: 50px;" onclick="history.back()">Back to Search</button>
 
     <?php
@@ -448,6 +458,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
     echo("<th>Out of State Tuition</th>");
     echo("<th>Total # of students</th>");
     echo("<th>Action</th>");
+    echo("<th>Compare Schools</th>");
     echo("</tr>");
 
     if ($RESULT->num_rows > 0) {
@@ -473,7 +484,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
             echo("<td>" . $row["tuitionfee_out"] . "</td>");
             echo("<td>" . $row["total_students"] . "</td>");
 
-            // create hidden form for adding schools to SAVED_SCHOOLES
+            /*// create hidden form for adding schools to SAVED_SCHOOLES
             echo("<form id='$schoolid-add' action='addSchool.php' method='get'>");
             echo("<input type='hidden' id='schoolnum-add' name='schoolnumADD' value='$schoolid'>");
             $userid = $_SESSION["USER_ID"];
@@ -491,7 +502,11 @@ $RESULT = mysqli_query($conn,$SEARCH);
             // if it has, draw the button green
                 echo("<td><button id=added onclick=\"document.getElementById('$schoolid-add').submit()\">Add to Checklist</button></td>");
             }
-            echo("</tr>");
+            echo("</tr>");*/
+
+            //checkbox to save compare cookies
+            $name = $row["name"];
+            echo("<td><input type='checkbox' name='setComp' onclick=\"setComp('$name', '$schoolid')\"></input></td>");
 
             $index++;
 
@@ -499,6 +514,11 @@ $RESULT = mysqli_query($conn,$SEARCH);
     }
 
     echo("</table>");
+
+    //form submit for compare
+    echo("<form id='compare' action='compare.php' method='get'>");
+    echo("<button name='compSubmit' id='compSubmit' type='submit'>Compare Schools</button>");
+    echo("</form>");
 
     $conn->close();
     echo("</div>");

@@ -55,6 +55,8 @@
     </header>
 
 
+<script src="searchCompare.js"></script>
+
 <style>
     td {text-align: center;}
 </style>
@@ -76,21 +78,8 @@ Total # of Students:</b>
 
 
 <?php
-    //array to be filled with data from schools chosen for comparing
-    $schools = array_fill(0, 5, array_fill(0, 6, "testText"));
-    $counter = 1;
-    $index = 0;
-    while ($counter <= 100) {
-        $line = "comp" . $counter;
-        if (isset($_POST[$line]) && $index < 5) {
-            $schools[$index][0] = $_POST[$line];
-            $index = $index + 1;
-        }
-        $counter = $counter + 1;
-    }
 
     //for re-retrieving data from database
-    /*
     $dbservername = "localhost";
     $dbusername = "root";
     $dbpassword = "";
@@ -104,11 +93,31 @@ Total # of Students:</b>
     $sql = "USE COLLEGE_DATA";
     $result = mysqli_query($conn,$sql);
 
-    $line = "SELECT id,name,city,state,url,tuitionfee_in,tuitionfee_out,total_students FROM MAIN_DATA";
-    */
+    $SEARCH = "SELECT id,name,city,state,url,tuitionfee_in,tuitionfee_out,total_students FROM MAIN_DATA";
+    $RESULT = mysqli_query($conn,$SEARCH);
+
+    //search database for schools sent by cookies
+    $schools = array_fill(0, 5, array_fill(0, 6, "testText"));
+    $index = 0;
+    if ($RESULT->num_rows > 0) {
+        while($row = $RESULT->fetch_assoc()) {
+            $name = $row["name"];
+            $tempName = str_replace(" ", "_", $name);
+            $schoolid = $row["id"];
+            if (isset($_COOKIE[$tempName]) and $_COOKIE[$tempName] == $schoolid and $index < 5) {
+                $schools[$index][0] = $name;
+                $schools[$index][1] = $row["state"];
+                $schools[$index][2] = $row["city"];
+                $schools[$index][3] = $row["tuitionfee_in"];
+                $schools[$index][4] = $row["tuitionfee_out"];
+                $schools[$index][5] = $row["total_students"];
+                $index = $index + 1;
+            }
+        }
+    }
+
 
     //modify width of boxes based on number of schools being compared
-    //$index = 3;
     if ($index == 2) {
         echo("<style>.rightCompare{width: 42%}</style>");
     }
@@ -116,30 +125,26 @@ Total # of Students:</b>
         echo("<style>.rightCompare{width: 28%}</style>");
     }
     else if ($index == 4) {
-        echo("<style>.rightCompare{width: 21%}</style>");
+        echo("<style>.rightCompare{width: 20.9%}</style>");
     }
     else if ($index == 5) {
-        echo("<style>.rightCompare{width: 17%}</style>");
+        echo("<style>.rightCompare{width: 16.5%;margin-left: 5px}</style>");
     }
 
     
     //print data from each school in it's own column
-    //echo("<table>");
     $colnum = 0;
     while ($colnum < $index) {
         echo("<div class='rightCompare'>");
-        //echo("<tr>");
         $rownum = 0;
         echo("<br>");
         while ($rownum < 6) {
             echo($schools[$colnum][$rownum] . "<br><br><br><br>");
             $rownum = $rownum + 1;
         }
-        //echo("</tr>");
         echo("</div>");
         $colnum = $colnum + 1;
     }
-    //echo("</table>");
     echo("</div>");
 ?>
 </body>

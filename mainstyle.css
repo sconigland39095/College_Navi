@@ -288,7 +288,7 @@ button.logout:hover {
     margin-top: 10px;
     margin-bottom: 10px;
     border-radius: 20px;
-    width: 15%;
+    width: 5%;
     height: 80%;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
@@ -296,14 +296,14 @@ button.logout:hover {
 .rightCompare {
     font-family: Arial, Helvetica, sans-serf;
     text-align: center;
-    float: right;
+    float: left;
     overflow: auto;
     background-color: rgb(255, 255, 255);
     margin-top: 10px;
     margin-bottom: 10px;
     margin-left: 4px;
     border-radius: 20px;
-    padding: 10px;
+    //padding: 10px;
     width: 85%;
     height: 80%;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
