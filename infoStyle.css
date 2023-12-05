@@ -45,7 +45,7 @@ form {
     font-family: Arial, Helvetica, sans-serif;
     /*text-align: center;*/
     float: left;
-    overflow: auto;
+    overflow: visible;
     background-color: rgb(255, 255, 255);
     margin-top: 10px;
     margin-bottom: 10px;
@@ -61,11 +61,11 @@ form {
     float: left;
     /*overflow: hidden;*/
     overflow:hidden;
-    background-color: rgb(110, 113, 117, 0.5);
+    /*background-color: rgb(110, 113, 117, 0.5);*/
+    border-right: 1px solid rgb(216, 246, 255);
     margin-left: 30px;
     margin-top: 20px;
     padding: 10px;
-    border-radius: 20px;
     /*width: 42%;*/
     width: 23%;
     height: 81%;
@@ -77,25 +77,23 @@ form {
     text-align: left;
     float: left;
     /*overflow: hidden;*/
-    overflow:auto;
-    background-color: rgb(110, 113, 117, 0.5);
+    overflow: hidden;
+    /*background-color: rgb(110, 113, 117, 0.5);*/
     margin-right: 30px;
     margin-top: 20px;
     padding: 10px;
-    border-radius: 20px;
     /*width: 21%;*/
     width: 70%;
     height: 81%;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.leftBoxIN{
+.leftBoxINDemo{
     font-family: Arial, Helvetica, sans-serif;
     text-align: center;
     float: left;
     overflow: hidden;
     background-color: rgb(110, 113, 117, 0.5);
-    border-radius: 20px;
     /*margin-right: 10px;*/
     /*width: 42%;*/
     width: 57%;
@@ -103,52 +101,60 @@ form {
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.rightBoxIN{
+.rightBoxINDemo{
     font-family: Arial, Helvetica, sans-serif;
     text-align: center;
     float: right;
     overflow: hidden;
-    background-color: rgb(110, 113, 117, 0.5);;
-    border-radius: 20px;
+    background-color: rgb(110, 113, 117, 0.5);
     /*width: 21%;*/
     width: 43%;
     height: 65%;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.leftBoxAca{
+.bottomBoxEX{
     font-family: Arial, Helvetica, sans-serif;
     text-align: left;
     float: left;
     /*overflow: hidden;*/
-    overflow:auto;
+    overflow: visible;
     background-color: rgb(110, 113, 117, 0.5);
     margin-left: 30px;
-    margin-top: 20px;
-    margin-bottom: 20px;
-    padding: 10px;
-    border-radius: 20px;
-    /*width: 42%;*/
-    width: 60%;
-    /*height: 81%;*/
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.rightBoxGrads{
-    font-family: Arial, Helvetica, sans-serif;
-    text-align: left;
-    float: left;
-    /*overflow: hidden;*/
-    overflow: hidden;
-    background-color: rgb(110, 113, 117, 0.5);
     margin-right: 30px;
     margin-top: 20px;
     margin-bottom: 20px;
     padding: 10px;
-    border-radius: 20px;
+    /*width: 42%;*/
+    width: 94.3%;
+    /*height: 81%;*/
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.leftBoxINAca{
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: left;
+    float: left;
+    overflow: visible;
+    background-color: rgb(110, 113, 117, 0.5);
+    /*margin-right: 10px;*/
+    padding: 10px;
+    /*width: 42%;*/
+    width: 63%;
+    /*height: 65%;*/
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.rightBoxINAca{
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: center;
+    float: left;
+    overflow: hidden;
+    background-color: rgb(110, 113, 117, 0.5);
     /*width: 21%;*/
-    width: 33%;
-    height: 96.5%;
+    padding-top: 10px;
+    width: 35%;
+    height: 67%;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
@@ -208,13 +214,13 @@ h4,h5,h6 {
     margin-bottom: 2px;
 }
 
-/*Footer - Text Grey*/
-p {
-    color: #6e7175;
-}
 /*Text Black - Used on Log In Page*/
-.p1 {
+p {
     color: black;
+}
+/*Footer - Text Grey*/
+.p1 {
+    color: #6e7175;
 }
 /*Nav Bar Log In/Log Out - Text White*/
 .p2 {

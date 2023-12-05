@@ -346,26 +346,27 @@
 
             <h2>Basic Info</h2>
 
-                <p class="location_info"> <?php echo($CITY) ?>, <?php echo($STATE)?>  (<?php echo($ZIP) ?>) </p>
+                <p class="location_info"> <b>Location:</b> <?php echo($CITY) ?>, <?php echo($STATE)?> </p>
+                <p><span class="tab"></span> <b>Zip Code:</b> <?php echo($ZIP) ?> </p>
                 
-                <p class="link_info"> Institution Website: <a href=<?php echo("http://$URL") ?>><?php echo($URL) ?></a></p>
-                <p class="link_info"> Institution Cost-Calculator Webpage: <a href=<?php echo("http://$PRICE_URL") ?>><?php echo($PRICE_URL) ?></a></p>
+                <p class="link_info"> <b>Institution Website:</b> <a href=<?php echo("http://$URL") ?>><?php echo($URL) ?></a></p>
+                <p class="link_info"> <b>Institution Cost-Calculator Webpage:</b> <a href=<?php echo("http://$PRICE_URL") ?>><?php echo($PRICE_URL) ?></a></p>
 
                 <p>
-                    Number of Students: <?php echo($TOTAL_STUDENTS) ?>
+                    <b>Number of Students:</b> <?php echo($TOTAL_STUDENTS) ?>
                 </p>
 
                 <p class="degree_info">
-                    Predominant degree awarded by institution: <?php echo($PREDOMINANT_DEGREE); ?>
-                    <br>
-                    Highest degree awarded by institution: <?php echo($HIGHEST_DEG); ?>
+                    <b>Predominant Degree Awarded by Institution:</b> <?php echo($PREDOMINANT_DEGREE); ?>
+                    <br><br>
+                    <b>Highest Degree Awarded by Institution:</b> <?php echo($HIGHEST_DEG); ?>
                 </p>
 
                 <p class="admission_info">
-                    Acceptance Rate: 
+                    <b>Acceptance Rate:</b>
                     <?php 
                         if (is_numeric($ADM_RATE)){
-                            echo("<b>" . ($ADM_RATE*100) . "%</b>"); 
+                            echo($ADM_RATE*100); 
                         }
                         else{
                             echo($ADM_RATE);
@@ -374,11 +375,11 @@
                 </p>
 
                 <p class="sat_info">
-                    Average SAT Score for Admission: <?php echo($SAT_AVG); ?>
+                    <b>Average SAT Score for Admission:</b> <?php echo($SAT_AVG); ?>
                 </p>
 
                 <p class="tuition_info">
-                    In-State-Tuition: 
+                    <b>In-State-Tuition:</b> 
                     <?php 
                         if (is_numeric($TUITIONFEE_IN)){
                             echo("$" . number_format($TUITIONFEE_IN)); 
@@ -389,7 +390,7 @@
                     ?>
                 </p>
                 <p class="tuition_info">
-                    Out-Of-State-Tuition: 
+                    <b>Out-Of-State-Tuition:</b>
                     <?php 
                         if (is_numeric($TUITIONFEE_OUT)){
                             echo("$" . number_format($TUITIONFEE_OUT)); 
@@ -399,6 +400,7 @@
                         }
                     ?>
                 </p>
+                <!--
                 <?php
 
                     if (is_numeric($RET_RATE)){
@@ -415,13 +417,14 @@
                         echo("<p>Completion Rate: " . $COMPL_RATE);
                     }
                 ?>
+                -->
                 </div>
 
             <div class="rightBoxEX">
                 
                 <h2 style="text-align: center">Demographics</h2>
 
-                    <dev class="leftBoxIN">
+                    <dev class="leftBoxINDemo">
                     
 
                         <h3>Students By Race (Percent):</h3>
@@ -459,7 +462,7 @@
                         </script>
                 </dev>
 
-                <dev class="rightBoxIN">
+                <dev class="rightBoxINDemo">
                     <h3>Students By Gender (Percent):</h3>
 
                     <div id="container2" style="height: 400px; width: 600px; float: center">
@@ -488,41 +491,62 @@
 
                     </script>
                 </dev>
-            </div>
-        
-        <div class="leftBoxAca">
-            <h2 style="text-align: center">Academics</h2>
 
-                <h3>Most Common Majors:</h3>
-
-                <h4>Top 3:</h4>
-
+                <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+                <h3>Retention/Completion Rates:</h3>
                 <?php
 
-                    //display list of top 3 most awarded majors at selected college
-                    for ($z = 0; $z < 3; $z++){
-
-                        echo("<h5>" . $sorted_major_names[$z] . ": " . $sorted_major_nums[$z] . "%</h5>");
-
-
+                    if (is_numeric($RET_RATE)){
+                        echo("<p>Retention Rate: " . ($RET_RATE*100) . "%</p>"); 
+                    }
+                    else{
+                        echo("<p>Retention Rate: " . $RET_RATE);
                     }
 
-                    //cut down list of majors to top 10 most awarded for chart below
-                    $sorted_major_names = array_slice($sorted_major_names,0,10);
-                    $sorted_major_nums = array_slice($sorted_major_nums,0,10);
-
+                    if (is_numeric($COMPL_RATE)){
+                        echo("<p>Completion Rate: " . ($COMPL_RATE*100) . "%</p>"); 
+                    }
+                    else{
+                        echo("<p>Completion Rate: " . $COMPL_RATE);
+                    }
                 ?>
+            </div>
+
+        <!--<div class="leftBoxAca">-->
+        <dev class="bottomBoxEX">
+            <h2 style="text-align: center">Academics</h2>
+
+            <div class="leftBoxINAca">
+
+                    <h3>Most Common Majors:</h3>
+
+                    <h4>Top 3:</h4>
+
+                    <?php
+
+                        //display list of top 3 most awarded majors at selected college
+                        for ($z = 0; $z < 3; $z++){
+
+                            echo("<h5>" . $sorted_major_names[$z] . ": " . $sorted_major_nums[$z] . "%</h5>");
 
 
-                <h4>Top 10:</h4>
+                        }
+
+                        //cut down list of majors to top 10 most awarded for chart below
+                        $sorted_major_names = array_slice($sorted_major_names,0,10);
+                        $sorted_major_nums = array_slice($sorted_major_nums,0,10);
+
+                    ?>
 
 
-                <div id="container3" style="height: 400px; width: 800px; position: center">
-                    <canvas id="majors"></canvas>
-                </div>
-                
-                <script>
+                    <h4>Top 10:</h4>
 
+
+                    <div id="container3" style="height: 400px; width: 800px; position: center">
+                        <canvas id="majors"></canvas>
+                    </div>
+
+                    <script>
                     var categories = <?php echo(json_encode($sorted_major_names)) ?>;
 
                     var amounts = <?php echo(json_encode($sorted_major_nums)) ?>;
@@ -536,12 +560,11 @@
                             }
                         }
                     );
-
-
                 </script>
             </div>
 
-            <dev class="rightBoxGrads">
+            <div class="rightBoxINAca">
+                <!--<br><br><br>-->
                 <h3>Number of Graduate and Undergraduate Students:</h3>
 
                 <div id="container4" style="height: 400px; width: 600px; position: center">
@@ -568,15 +591,16 @@
                     });
 
                 </script>
-            </dev>
+            </div>    
+        </dev>
         </form>
     </body>
 
     <footer>
     <hr>
-    <p>All data used is provided by <a href="https://collegescorecard.ed.gov/data">College Scorecard.</a> 
+    <p class="p1">All data used is provided by <a href="https://collegescorecard.ed.gov/data">College Scorecard.</a> 
     Data last updated: 2022</p>
-    <p> Graphs/Charts powered by <a href="https://www.chartjs.org/">Chart.js</a></p>
+    <p class="p1"> Graphs/Charts powered by <a href="https://www.chartjs.org/">Chart.js</a></p>
     </footer>
 
 </html>
