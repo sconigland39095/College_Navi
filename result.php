@@ -484,7 +484,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
             echo("<td>" . $row["tuitionfee_out"] . "</td>");
             echo("<td>" . $row["total_students"] . "</td>");
 
-            /*// create hidden form for adding schools to SAVED_SCHOOLES
+            // create hidden form for adding schools to SAVED_SCHOOLES
             echo("<form id='$schoolid-add' action='addSchool.php' method='get'>");
             echo("<input type='hidden' id='schoolnum-add' name='schoolnumADD' value='$schoolid'>");
             $userid = $_SESSION["USER_ID"];
@@ -502,7 +502,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
             // if it has, draw the button green
                 echo("<td><button id=added onclick=\"document.getElementById('$schoolid-add').submit()\">Add to Checklist</button></td>");
             }
-            echo("</tr>");*/
+            echo("</tr>");
 
             //checkbox to save compare cookies
             $name = $row["name"];
