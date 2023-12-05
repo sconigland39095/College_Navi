@@ -425,8 +425,8 @@
                 <h2 style="text-align: center">Demographics</h2>
 
                     <dev class="leftBoxINDemo">
-                    
 
+                        <br><br><br>
                         <h3>Students By Race (Percent):</h3>
 
                         <div id="container1" style="height: 400px; width: 600px; position: center">
@@ -463,6 +463,7 @@
                 </dev>
 
                 <dev class="rightBoxINDemo">
+                    <br><br><br>
                     <h3>Students By Gender (Percent):</h3>
 
                     <div id="container2" style="height: 400px; width: 600px; float: center">
@@ -492,24 +493,26 @@
                     </script>
                 </dev>
 
+                <!--
                 <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
                 <h3>Retention/Completion Rates:</h3>
                 <?php
 
                     if (is_numeric($RET_RATE)){
-                        echo("<p>Retention Rate: " . ($RET_RATE*100) . "%</p>"); 
+                        echo("<p><b>Retention Rate:</b> " . ($RET_RATE*100) . "%</p>"); 
                     }
                     else{
-                        echo("<p>Retention Rate: " . $RET_RATE);
+                        echo("<p><b>Retention Rate:</b> " . $RET_RATE);
                     }
 
                     if (is_numeric($COMPL_RATE)){
-                        echo("<p>Completion Rate: " . ($COMPL_RATE*100) . "%</p>"); 
+                        echo("<p><b>Completion Rate:</b> " . ($COMPL_RATE*100) . "%</p>"); 
                     }
                     else{
-                        echo("<p>Completion Rate: " . $COMPL_RATE);
+                        echo("<p><b>Completion Rate:</b> " . $COMPL_RATE);
                     }
                 ?>
+                -->
             </div>
 
         <!--<div class="leftBoxAca">-->
@@ -527,7 +530,7 @@
                         //display list of top 3 most awarded majors at selected college
                         for ($z = 0; $z < 3; $z++){
 
-                            echo("<h5>" . $sorted_major_names[$z] . ": " . $sorted_major_nums[$z] . "%</h5>");
+                            echo("<p><span class='tab'></span>". ($z + 1) . ". " . $sorted_major_names[$z] . ": " . $sorted_major_nums[$z] . "%</p>");
 
 
                         }
@@ -539,8 +542,8 @@
                     ?>
 
 
+                    <br>
                     <h4>Top 10:</h4>
-
 
                     <div id="container3" style="height: 400px; width: 800px; position: center">
                         <canvas id="majors"></canvas>
@@ -591,6 +594,25 @@
                     });
 
                 </script>
+
+                <!--<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>-->
+                <h3>Retention/Completion Rates:</h3>
+                <?php
+
+                    if (is_numeric($RET_RATE)){
+                        echo("<p><b>Retention Rate:</b> " . ($RET_RATE*100) . "%</p>"); 
+                    }
+                    else{
+                        echo("<p><b>Retention Rate:</b> " . $RET_RATE);
+                    }
+
+                    if (is_numeric($COMPL_RATE)){
+                        echo("<p><b>Completion Rate:</b> " . ($COMPL_RATE*100) . "%</p>"); 
+                    }
+                    else{
+                        echo("<p><b>Completion Rate:</b> " . $COMPL_RATE);
+                    }
+                ?>
             </div>    
         </dev>
         </form>
