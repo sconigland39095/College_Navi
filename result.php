@@ -428,7 +428,10 @@ $RESULT = mysqli_query($conn,$SEARCH);
         for (var i = 1; i <= theCookies.length; i++) {
             var name = theCookies[i-1];
             var temp = name.split('=')[0];
-            document.cookie = name + "=; expires=" + new Date + ";path=/";
+            if(temp != 'PHPSESSID'){
+                document.cookie = name + "=; expires=" + new Date + ";path=/";
+            }
+            
         }
     </script>
 
@@ -487,7 +490,10 @@ $RESULT = mysqli_query($conn,$SEARCH);
             // create hidden form for adding schools to SAVED_SCHOOLES
             echo("<form id='$schoolid-add' action='addSchool.php' method='get'>");
             echo("<input type='hidden' id='schoolnum-add' name='schoolnumADD' value='$schoolid'>");
-            $userid = $_SESSION["USER_ID"];
+            if isset( $_SESSION["USER_ID"]){
+                $userid = $_SESSION["USER_ID"];
+            }
+            
             echo("<input type='hidden' id='userid-add' name='useridADD' value='$userid'>");
             echo("</form>");
             
