@@ -101,10 +101,6 @@ form {
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-.tab {
-    margin-left: 40px;
-}
-
 body {
     /*font-family: Segoe UI;*/
     font-family: Arial, Helvetica, sans-serif;
@@ -112,29 +108,15 @@ body {
     background-color: rgb(234, 250, 255);
 }
 
+.tab {
+    margin-left: 40px;
+}
+
+
 label {
     font-family: Arial, Helvetica, sans-serif;
     /*font-size: 14px;*/
     font-size: 18px;
-}
-
-/*Footer - Text Grey*/
-p {
-    color: #6e7175;
-}
-/*Text Black - Used on Log In Page*/
-.p1 {
-    color: black;
-}
-/*Nav Bar Log In/Log Out - Text White*/
-.p2 {
-    /*
-    padding: 20px 25px;
-    margin: 1px;*/
-    float: right;
-    padding: 5px 0px;
-    font-size: 15px;
-    color: white;
 }
 
 /* straight line */
@@ -168,6 +150,25 @@ h3,h4,h5,h6 {
     color: rgb(40, 40, 40);
     margin-top: 1px;
     margin-bottom: 2px;
+}
+
+/*Footer - Text Grey*/
+p {
+    color: #6e7175;
+}
+/*Text Black - Used on Log In Page*/
+.p1 {
+    color: black;
+}
+/*Nav Bar Log In/Log Out - Text White*/
+.p2 {
+    /*
+    padding: 20px 25px;
+    margin: 1px;*/
+    float: right;
+    padding: 5px 0px;
+    font-size: 15px;
+    color: white;
 }
 
 /* Button Resize: https://stackoverflow.com/questions/11689427/resizing-a-button */
@@ -302,7 +303,7 @@ button.logout:hover {
     margin-bottom: 10px;
     margin-left: 4px;
     border-radius: 20px;
-    //padding: 10px;
+    padding: 10px;
     width: 85%;
     height: 80%;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);

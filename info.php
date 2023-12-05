@@ -290,7 +290,7 @@
 
 <html>
     <head>
-        <link rel="stylesheet" href="mainstyle.css">
+        <link rel="stylesheet" href="infoStyle.css">
     </head>
 
     <body>
@@ -327,272 +327,256 @@
             </div>
         </header>
 
-
-        <button onclick="history.back()">Back to Results</button>
-
+        <!--<button onclick="history.back()">Back to Results</button>-->
+        <button style="float: left; margin-top: 20px; margin-right: 50px;" onclick="history.back()">Back to Results</button>
+        
+        <!--
         <style>
             h2,h3 {text-decoration: underline;}
         </style>
-        
+            -->
 
         <?php
-
             echo("<h1>$NAME</h1>");
             echo("<hr>");
-
         ?>
 
+        <form>
+            <div class="leftBoxEX">
 
-        <h2>Basic Info</h2>
+            <h2>Basic Info</h2>
 
-            <p class="location_info"> <?php echo($CITY) ?>, <?php echo($STATE)?>  (<?php echo($ZIP) ?>) </p>
-            
-            <p class="link_info"> Institution Website: <a href=<?php echo("http://$URL") ?>><?php echo($URL) ?></a></p>
-            <p class="link_info"> Institution Cost-Calculator Webpage: <a href=<?php echo("http://$PRICE_URL") ?>><?php echo($PRICE_URL) ?></a></p>
+                <p class="location_info"> <?php echo($CITY) ?>, <?php echo($STATE)?>  (<?php echo($ZIP) ?>) </p>
+                
+                <p class="link_info"> Institution Website: <a href=<?php echo("http://$URL") ?>><?php echo($URL) ?></a></p>
+                <p class="link_info"> Institution Cost-Calculator Webpage: <a href=<?php echo("http://$PRICE_URL") ?>><?php echo($PRICE_URL) ?></a></p>
 
-            <p>
-                Number of Students: <?php echo($TOTAL_STUDENTS) ?>
-            </p>
+                <p>
+                    Number of Students: <?php echo($TOTAL_STUDENTS) ?>
+                </p>
 
-            <p class="degree_info">
-                Predominant degree awarded by institution: <?php echo($PREDOMINANT_DEGREE); ?>
-                <br>
-                Highest degree awarded by institution: <?php echo($HIGHEST_DEG); ?>
-            </p>
+                <p class="degree_info">
+                    Predominant degree awarded by institution: <?php echo($PREDOMINANT_DEGREE); ?>
+                    <br>
+                    Highest degree awarded by institution: <?php echo($HIGHEST_DEG); ?>
+                </p>
 
-            <p class="admission_info">
-                Acceptance Rate: 
-                <?php 
-                    if (is_numeric($ADM_RATE)){
-                        echo("<b>" . ($ADM_RATE*100) . "%</b>"); 
+                <p class="admission_info">
+                    Acceptance Rate: 
+                    <?php 
+                        if (is_numeric($ADM_RATE)){
+                            echo("<b>" . ($ADM_RATE*100) . "%</b>"); 
+                        }
+                        else{
+                            echo($ADM_RATE);
+                        }
+                    ?>
+                </p>
+
+                <p class="sat_info">
+                    Average SAT Score for Admission: <?php echo($SAT_AVG); ?>
+                </p>
+
+                <p class="tuition_info">
+                    In-State-Tuition: 
+                    <?php 
+                        if (is_numeric($TUITIONFEE_IN)){
+                            echo("$" . number_format($TUITIONFEE_IN)); 
+                        }
+                        else{
+                            echo($TUITIONFEE_IN);
+                        }
+                    ?>
+                </p>
+                <p class="tuition_info">
+                    Out-Of-State-Tuition: 
+                    <?php 
+                        if (is_numeric($TUITIONFEE_OUT)){
+                            echo("$" . number_format($TUITIONFEE_OUT)); 
+                        }
+                        else{
+                            echo($TUITIONFEE_OUT);
+                        }
+                    ?>
+                </p>
+                <?php
+
+                    if (is_numeric($RET_RATE)){
+                        echo("<p>Retention Rate: " . ($RET_RATE*100) . "%</p>"); 
                     }
                     else{
-                        echo($ADM_RATE);
+                        echo("<p>Retention Rate: " . $RET_RATE);
                     }
-                ?>
-            </p>
 
-            <p class="sat_info">
-                Average SAT Score for Admission: <?php echo($SAT_AVG); ?>
-            </p>
-
-            <p class="tuition_info">
-                In-State-Tuition: 
-                <?php 
-                    if (is_numeric($TUITIONFEE_IN)){
-                        echo("$" . number_format($TUITIONFEE_IN)); 
+                    if (is_numeric($COMPL_RATE)){
+                        echo("<p>Completion Rate: " . ($COMPL_RATE*100) . "%</p>"); 
                     }
                     else{
-                        echo($TUITIONFEE_IN);
+                        echo("<p>Completion Rate: " . $COMPL_RATE);
                     }
                 ?>
-            </p>
-            <p class="tuition_info">
-                Out-Of-State-Tuition: 
-                <?php 
-                    if (is_numeric($TUITIONFEE_OUT)){
-                        echo("$" . number_format($TUITIONFEE_OUT)); 
-                    }
-                    else{
-                        echo($TUITIONFEE_OUT);
-                    }
-                ?>
-            </p>
+                </div>
 
+            <div class="rightBoxEX">
+                
+                <h2 style="text-align: center">Demographics</h2>
 
+                    <dev class="leftBoxIN">
+                    
 
+                        <h3>Students By Race (Percent):</h3>
 
-        <hr>
+                        <div id="container1" style="height: 400px; width: 600px; position: center">
+                            <canvas id="demographics"></canvas>
+                        </div>
 
+                        <script>
+                        
+                            var UGDS_WHITE = <?php echo($UGDS_WHITE); ?>;
+                            var UGDS_BLACK = <?php echo($UGDS_BLACK); ?>;
+                            var UGDS_HISP = <?php echo($UGDS_HISP); ?>;
+                            var UGDS_ASIAN = <?php echo($UGDS_ASIAN); ?>;
+                            var UGDS_AIAN = <?php echo($UGDS_AIAN); ?>;
+                            var UGDS_NHPI = <?php echo($UGDS_NHPI); ?>;
+                            var UGDS_2MOR = <?php echo($UGDS_2MOR); ?>;
+                            var UGDS_NRA = <?php echo($UGDS_NRA); ?>;
+                            var UGDS_UNKN = <?php echo($UGDS_UNKN); ?>;
+                        
+                            var categories = ["White","Black","Hispanic","Asian","American Indian/Alska Native","Native Hawaiian/Pacific Islander","Two or more Races","Non-resident aliens","Unknown"];
+                        
+                            var amounts = [UGDS_WHITE, UGDS_BLACK, UGDS_HISP, UGDS_ASIAN, UGDS_AIAN, UGDS_NHPI, UGDS_2MOR, UGDS_NRA, UGDS_UNKN];
+                        
+                            var colors = ["red","green","blue","orange","yellow","pink","grey","purple","black"];
+                        
+                            new Chart("demographics", {
+                            type: "pie",
+                            data: {
+                                labels: categories,
+                                datasets: [{backgroundColor: colors, data: amounts}]
+                            }
+                            });
+                        
+                        </script>
+                </dev>
 
+                <dev class="rightBoxIN">
+                    <h3>Students By Gender (Percent):</h3>
 
-        <h2 style="text-align: center">Demographics</h2>
+                    <div id="container2" style="height: 400px; width: 600px; float: center">
+                        <canvas id="gender"></canvas>
+                    </div>
+                    
+                    <script>
 
-            <h3>Students By Race (Percent):</h3>
+                        var PERCENT_FEMALE = <?php echo($PERCENT_FEMALE); ?>;
 
-            <div id="container1" style="height: 400px; width: 600px; position: center">
-                <canvas id="demographics"></canvas>
-            </div>
+                        var PERCENT_MALE = 100 - PERCENT_FEMALE;
 
-            <script>
-            
-                var UGDS_WHITE = <?php echo($UGDS_WHITE); ?>;
-                var UGDS_BLACK = <?php echo($UGDS_BLACK); ?>;
-                var UGDS_HISP = <?php echo($UGDS_HISP); ?>;
-                var UGDS_ASIAN = <?php echo($UGDS_ASIAN); ?>;
-                var UGDS_AIAN = <?php echo($UGDS_AIAN); ?>;
-                var UGDS_NHPI = <?php echo($UGDS_NHPI); ?>;
-                var UGDS_2MOR = <?php echo($UGDS_2MOR); ?>;
-                var UGDS_NRA = <?php echo($UGDS_NRA); ?>;
-                var UGDS_UNKN = <?php echo($UGDS_UNKN); ?>;
-            
-                var categories = ["White","Black","Hispanic","Asian","American Indian/Alska Native","Native Hawaiian/Pacific Islander","Two or more Races","Non-resident aliens","Unknown"];
-            
-                var amounts = [UGDS_WHITE, UGDS_BLACK, UGDS_HISP, UGDS_ASIAN, UGDS_AIAN, UGDS_NHPI, UGDS_2MOR, UGDS_NRA, UGDS_UNKN];
-            
-                var colors = ["red","green","blue","orange","yellow","pink","grey","purple","black"];
-            
-                new Chart("demographics", {
-                  type: "pie",
-                  data: {
-                    labels: categories,
-                    datasets: [{backgroundColor: colors, data: amounts}]
-                  }
-                });
-            
-            </script>
+                        var categories = ["Men","Women"];
 
+                        var amounts = [PERCENT_MALE, PERCENT_FEMALE];
 
+                        var colors = ["blue","pink"];
 
-            <h3>Students By Gender (Percent):</h3>
-
-            <div id="container2" style="height: 400px; width: 600px; position: center">
-                <canvas id="gender"></canvas>
-            </div>
-            
-            <script>
-
-                var PERCENT_FEMALE = <?php echo($PERCENT_FEMALE); ?>;
-
-                var PERCENT_MALE = 100 - PERCENT_FEMALE;
-
-                var categories = ["Men","Women"];
-
-                var amounts = [PERCENT_MALE, PERCENT_FEMALE];
-
-                var colors = ["blue","pink"];
-
-                new Chart("gender", {
-                  type: "pie",
-                  data: {
-                    labels: categories,
-                    datasets: [{backgroundColor: colors, data: amounts}]
-                  }
-                });
-
-            </script>
-
-
-
-
-
-        <hr>
-
-        <h2 style="text-align: center">Academics</h2>
-
-            <h3>Most Common Majors:</h3>
-
-            <h4>Top 3:</h4>
-
-            <?php
-
-                //display list of top 3 most awarded majors at selected college
-                for ($z = 0; $z < 3; $z++){
-
-                    echo("<h5>" . $sorted_major_names[$z] . ": " . $sorted_major_nums[$z] . "%</h5>");
-
-
-                }
-
-                //cut down list of majors to top 10 most awarded for chart below
-                $sorted_major_names = array_slice($sorted_major_names,0,10);
-                $sorted_major_nums = array_slice($sorted_major_nums,0,10);
-
-            ?>
-
-
-            <h4>Top 10:</h4>
-
-
-            <div id="container3" style="height: 400px; width: 800px; position: center">
-                <canvas id="majors"></canvas>
-            </div>
-            
-            <script>
-
-                var categories = <?php echo(json_encode($sorted_major_names)) ?>;
-
-                var amounts = <?php echo(json_encode($sorted_major_nums)) ?>;
-
-                new Chart("majors",
-                    {
-                        type: 'bar',
+                        new Chart("gender", {
+                        type: "pie",
                         data: {
                             labels: categories,
-                            datasets: [{label: "Percent of students in major", backgroundColor: "orange", data: amounts}]
+                            datasets: [{backgroundColor: colors, data: amounts}]
                         }
-                    }
-                );
+                        });
 
-
-            </script>
-
-
-
-            <h3>Number of Graduate and Undergraduate Students:</h3>
-
-            <div id="container4" style="height: 400px; width: 600px; position: center">
-                <canvas id="grad_undergrad"></canvas>
+                    </script>
+                </dev>
             </div>
-            
-            <script>
-
-                var GRAD = <?php echo($GRAD_STUDENTS); ?>;
-                var UNDER = <?php echo($NUM_UGDS); ?>;
-
-                var categories = ["Graduate","Undergraduate"];
-
-                var amounts = [GRAD, UNDER];
-
-                var colors = ["brown","black"];
-
-                new Chart("grad_undergrad", {
-                  type: "pie",
-                  data: {
-                    labels: categories,
-                    datasets: [{backgroundColor: colors, data: amounts}]
-                  }
-                });
-
-            </script>
-
-
-            <h3>Retention/Completion Rates:</h3>
-
-            <?php
-
-                if (is_numeric($RET_RATE)){
-                    echo("<p>Retention Rate: " . ($RET_RATE*100) . "%</p>"); 
-                }
-                else{
-                    echo("<p>Retention Rate: " . $RET_RATE);
-                }
-
-                if (is_numeric($COMPL_RATE)){
-                    echo("<p>Completion Rate: " . ($COMPL_RATE*100) . "%</p>"); 
-                }
-                else{
-                    echo("<p>Completion Rate: " . $COMPL_RATE);
-                }
-
-
-
-            ?>
-
-
-
         
-    
+        <div class="leftBoxAca">
+            <h2 style="text-align: center">Academics</h2>
+
+                <h3>Most Common Majors:</h3>
+
+                <h4>Top 3:</h4>
+
+                <?php
+
+                    //display list of top 3 most awarded majors at selected college
+                    for ($z = 0; $z < 3; $z++){
+
+                        echo("<h5>" . $sorted_major_names[$z] . ": " . $sorted_major_nums[$z] . "%</h5>");
 
 
+                    }
+
+                    //cut down list of majors to top 10 most awarded for chart below
+                    $sorted_major_names = array_slice($sorted_major_names,0,10);
+                    $sorted_major_nums = array_slice($sorted_major_nums,0,10);
+
+                ?>
+
+
+                <h4>Top 10:</h4>
+
+
+                <div id="container3" style="height: 400px; width: 800px; position: center">
+                    <canvas id="majors"></canvas>
+                </div>
+                
+                <script>
+
+                    var categories = <?php echo(json_encode($sorted_major_names)) ?>;
+
+                    var amounts = <?php echo(json_encode($sorted_major_nums)) ?>;
+
+                    new Chart("majors",
+                        {
+                            type: 'bar',
+                            data: {
+                                labels: categories,
+                                datasets: [{label: "Percent of students in major", backgroundColor: "orange", data: amounts}]
+                            }
+                        }
+                    );
+
+
+                </script>
+            </div>
+
+            <dev class="rightBoxGrads">
+                <h3>Number of Graduate and Undergraduate Students:</h3>
+
+                <div id="container4" style="height: 400px; width: 600px; position: center">
+                    <canvas id="grad_undergrad"></canvas>
+                </div>
+                
+                <script>
+
+                    var GRAD = <?php echo($GRAD_STUDENTS); ?>;
+                    var UNDER = <?php echo($NUM_UGDS); ?>;
+
+                    var categories = ["Graduate","Undergraduate"];
+
+                    var amounts = [GRAD, UNDER];
+
+                    var colors = ["brown","black"];
+
+                    new Chart("grad_undergrad", {
+                    type: "pie",
+                    data: {
+                        labels: categories,
+                        datasets: [{backgroundColor: colors, data: amounts}]
+                    }
+                    });
+
+                </script>
+            </dev>
+        </form>
     </body>
-
 
     <footer>
     <hr>
-    <p>All data used is provided by <a href="https://collegescorecard.ed.gov/data">College Scorecard.</a></p>
+    <p>All data used is provided by <a href="https://collegescorecard.ed.gov/data">College Scorecard.</a> 
+    Data last updated: 2022</p>
     <p> Graphs/Charts powered by <a href="https://www.chartjs.org/">Chart.js</a></p>
-    <p>Data last updated: 2022</p>
     </footer>
 
 </html>

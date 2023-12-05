@@ -422,7 +422,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
         td {text-align: center;}
     </style>
 
-    <button style="float: left; margin-top: 20px; margin-right: 50px;" onclick='window.location.href = "search.php"'>Back to Search</button>
+    <button style="float: left; margin-top: 20px; margin-right: 50px;" onclick="history.back()">Back to Search</button>
 
     <?php
     $result_num = $RESULT->num_rows;
