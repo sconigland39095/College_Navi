@@ -488,10 +488,12 @@ $RESULT = mysqli_query($conn,$SEARCH);
             echo("<td>" . $row["total_students"] . "</td>");
 
             // create hidden form for adding schools to SAVED_SCHOOLES
-            echo("<form id='$schoolid-add' action='addSchool.php' method='get'>");
-            echo("<input type='hidden' id='schoolnum-add' name='schoolnumADD' value='$schoolid'>");
             if (isset( $_SESSION["USER_ID"])){
                 $userid = $_SESSION["USER_ID"];
+
+
+                echo("<form id='$schoolid-add' action='addSchool.php' method='get'>");
+                echo("<input type='hidden' id='schoolnum-add' name='schoolnumADD' value='$schoolid'>");
 
 
                 echo("<input type='hidden' id='userid-add' name='useridADD' value='$userid'>");
