@@ -533,7 +533,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
 
             //checkbox to save compare cookies
             $name = $row["name"];
-            echo("<td><input type='checkbox' name='setComp' onclick=\"setComp('$name', '$schoolid')\"></input></td>");
+            echo("<td><input type='checkbox' name='setComp' onclick=\"setComp('$name', '$schoolid', this)\"></input></td>");
 
             echo("</tr>");
 

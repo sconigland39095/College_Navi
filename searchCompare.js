@@ -1,8 +1,11 @@
-function setComp(name, id) {
+function setComp(name, id, checkbox) {
     const d = new Date();
     d.setTime(d.getTime() + (60*60*1000));
     let expires = "expires="+ d.toUTCString();
-    document.cookie = name + "=" + id + ";path=/";
+    if(checkbox.checked == true){
+        document.cookie = name + "=" + id + ";path=/";
+    }
+    
 }
 
 function listCookies() {
