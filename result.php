@@ -451,6 +451,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
         
     }
 
+
     echo("<div class='largeWhiteBox2'>");
     echo("<table>");
     echo("<tr>");
@@ -461,7 +462,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
     echo("<th>Out of State Tuition</th>");
     echo("<th>Total # of students</th>");
     echo("<th>Action</th>");
-    echo("<th>Compare Schools</th>");
+    echo("<th><button name='compSubmit' id='compSubmit' onclick='window.location.href=\"compare.php\"'>Compare Schools</button></th>");
     echo("</tr>");
 
     if ($RESULT->num_rows > 0) {
@@ -543,11 +544,6 @@ $RESULT = mysqli_query($conn,$SEARCH);
     }
 
     echo("</table>");
-
-    //form submit for compare
-    echo("<form id='compare' action='compare.php' method='get'>");
-    echo("<button name='compSubmit' id='compSubmit' type='submit'>Compare Schools</button>");
-    echo("</form>");
 
     $conn->close();
     echo("</div>");
