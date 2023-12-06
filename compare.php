@@ -136,7 +136,14 @@ Total # of Students:</b>
         $rownum = 0;
         echo("<br>");
         while ($rownum < 6) {
-            echo($schools[$colnum][$rownum] . "<br><br><br><br>");
+
+            //prints using number_format and includes dollar sign when printing tuition rates [also added one more <br> to line up better]
+            if($rownum == 3 or $rownum == 4){
+                echo("$ " . number_format($schools[$colnum][$rownum]) . "<br><br><br><br><br>");
+            }
+            else{
+                echo($schools[$colnum][$rownum] . "<br><br><br><br>");
+            }
             $rownum = $rownum + 1;
         }
         echo("</div>");
