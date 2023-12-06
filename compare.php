@@ -6,8 +6,7 @@
     <link rel="stylesheet" href="mainstyle.css">
     <script src = "methodsChecklist.js"> </script>
     
-    <script>
-
+    <!--<script>
         function over(x){
             x.style.backgroundColor = "lightgray";
             x.style.cursor = "pointer";
@@ -16,8 +15,7 @@
             x.style.backgroundColor = "white";
 
         }
-
-    </script>
+    </script>-->
 
 </head>
 <body>
@@ -78,7 +76,6 @@ Total # of Students:</b>
 
 
 <?php
-
     //for re-retrieving data from database
     $dbservername = "localhost";
     $dbusername = "root";

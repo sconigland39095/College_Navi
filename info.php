@@ -341,6 +341,8 @@
             echo("<hr>");
         ?>
 
+        <p class="p3">Disclaimer: If a section is blank or reading "N/A," then the respective data just isn't available for the college</p>
+
         <form>
             <div class="leftBoxEX">
 
@@ -366,10 +368,10 @@
                     <b>Acceptance Rate:</b>
                     <?php 
                         if (is_numeric($ADM_RATE)){
-                            echo($ADM_RATE*100); 
+                            echo($ADM_RATE*100 . "%"); 
                         }
                         else{
-                            echo($ADM_RATE);
+                            echo($ADM_RATE . "%");
                         }
                     ?>
                 </p>
@@ -466,9 +468,31 @@
                     <br><br><br>
                     <h3>Students By Gender (Percent):</h3>
 
-                    <div id="container2" style="height: 400px; width: 600px; float: center">
+                    <?php
+                    $PERCENT_MALE = 100 - $PERCENT_FEMALE;
+
+                    if ($PERCENT_FEMALE == 0 || $PERCENT_MALE == 0)  {
+                        echo("<p><span style='color:red'>Data is missing</span> so a graph cannot be generated, regarding this stat, at this time.</p>");
+                        
+                        if ($PERCENT_FEMALE != 0) {
+                            echo("<p><b>Percentage of Female Students:</b> $PERCENT_FEMALE%</p>");
+                        }
+                        else if ($PERCENT_MALE != 0) {
+                            echo("<p><b>Percentage of Male Students:</b> $PERCENT_MALE%</p>");
+                        }
+                        
+                        echo("<br><br>");
+                    }
+                    else {
+                        echo('<div id="container2" style="height: 400px; width: 600px; float: center">');
+                        echo('<canvas id="gender"></canvas>');
+                        echo('</div>');
+                    }
+                    ?>
+
+                    <!--<div id="container2" style="height: 400px; width: 600px; float: center">
                         <canvas id="gender"></canvas>
-                    </div>
+                    </div>-->
                     
                     <script>
 
@@ -570,12 +594,31 @@
                 <!--<br><br><br>-->
                 <h3>Number of Graduate and Undergraduate Students:</h3>
 
-                <div id="container4" style="height: 400px; width: 600px; position: center">
+                <?php
+                if ($GRAD_STUDENTS == 0 || $NUM_UGDS == 0)  {
+                    echo("<p><span style='color:red'>Data is missing</span> so a graph cannot be generated, regarding this stat, at this time.</p>");
+                    
+                    if ($GRAD_STUDENTS != 0) {
+                        echo("<p><b>Number of Graduate Students:</b> $GRAD_STUDENTS</p>");
+                    }
+                    else if ($NUM_UGDS != 0) {
+                        echo("<p><b>Number of Undergraduate Students:</b> $NUM_UGDS</p>");
+                    }
+                    
+                    echo("<br><br>");
+                }
+                else {
+                    echo('<div id="container4" style="height: 400px; width: 600px; position: center">');
+                    echo('<canvas id="grad_undergrad"></canvas>');
+                    echo('</div>');
+                }
+                ?>
+
+                <!--<div id="container4" style="height: 400px; width: 600px; position: center">
                     <canvas id="grad_undergrad"></canvas>
-                </div>
+                </div> -->
                 
                 <script>
-
                     var GRAD = <?php echo($GRAD_STUDENTS); ?>;
                     var UNDER = <?php echo($NUM_UGDS); ?>;
 
@@ -592,7 +635,6 @@
                         datasets: [{backgroundColor: colors, data: amounts}]
                     }
                     });
-
                 </script>
 
                 <!--<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>-->
