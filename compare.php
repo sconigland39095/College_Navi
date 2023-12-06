@@ -59,9 +59,12 @@
     td {text-align: center;}
 </style>
 
+<p class="p3">Disclaimer: If a section is blank or reading "N/A," then the respective data just isn't available for the college</p>
+
 <div class="leftCompare">
 <br>
-<b>Name:
+<b>
+Name:
 <br><br><br><br>
 State:
 <br><br><br><br>
@@ -71,7 +74,12 @@ In State Tuition:
 <br><br><br><br>
 Out of State Tuition:
 <br><br><br><br>
-Total # of Students:</b>
+Total # of Students:
+<br><br><br><br>
+Average SAT Score:
+<br><br><br>
+Admission Rate:
+</b>
 </div>
 
 
@@ -90,7 +98,7 @@ Total # of Students:</b>
     $sql = "USE COLLEGE_DATA";
     $result = mysqli_query($conn,$sql);
 
-    $SEARCH = "SELECT id,name,city,state,url,tuitionfee_in,tuitionfee_out,total_students FROM MAIN_DATA";
+    $SEARCH = "SELECT id,name,city,state,url,tuitionfee_in,tuitionfee_out,total_students,sat_avg,adm_rate FROM MAIN_DATA";
     $RESULT = mysqli_query($conn,$SEARCH);
 
     //search database for schools sent by cookies
@@ -108,6 +116,8 @@ Total # of Students:</b>
                 $schools[$index][3] = $row["tuitionfee_in"];
                 $schools[$index][4] = $row["tuitionfee_out"];
                 $schools[$index][5] = $row["total_students"];
+                $schools[$index][6] = $row["sat_avg"];
+                $schools[$index][7] = $row["adm_rate"];
                 $index = $index + 1;
             }
         }
@@ -135,16 +145,42 @@ Total # of Students:</b>
         echo("<div class='rightCompare'>");
         $rownum = 0;
         echo("<br>");
-        while ($rownum < 6) {
+        while ($rownum < 8) {
 
             //prints using number_format and includes dollar sign when printing tuition rates [also added one more <br> to line up better]
+            //checks to make sure values are set, otherwise prints N/A
             if($rownum == 3 or $rownum == 4){
-                echo("$ " . number_format($schools[$colnum][$rownum]) . "<br><br><br><br><br>");
+                if(isset($schools[$colnum][$rownum])){
+                    echo("$ " . number_format($schools[$colnum][$rownum]) . "<br><br><br><br><br>");
+                }
+                else{
+                    echo("[N/A]<br><br><br><br><br>");
+                }
+                
             }
-            else{
+            else if ($rownum <= 2){
                 echo($schools[$colnum][$rownum] . "<br><br><br><br>");
             }
+            else if ($rownum == 7){
+                if(isset($schools[$colnum][$rownum])){
+                    echo(($schools[$colnum][$rownum]*100) . " %<br><br><br><br><br>");
+                }
+                else{
+                    echo("[N/A]<br><br><br><br>");
+                }
+            }
+            else{
+                if(isset($schools[$colnum][$rownum])){
+                    echo($schools[$colnum][$rownum] . "<br><br><br><br><br>");
+                }
+                else{
+                    echo("[N/A]<br><br><br><br><br>");
+                }
+                
+            }
+
             $rownum = $rownum + 1;
+
         }
         echo("</div>");
         $colnum = $colnum + 1;
