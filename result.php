@@ -462,7 +462,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
     echo("<th>Out of State Tuition</th>");
     echo("<th>Total # of students</th>");
     echo("<th>Action</th>");
-    echo("<th><button name='compSubmit' id='compSubmit' onclick='window.location.href=\"compare.php\"'>Compare Schools</button></th>");
+    echo("<th><button name='compSubmit' id='compSubmit' onclick=''>Select Schools</button></th>");
     echo("</tr>");
 
     if ($RESULT->num_rows > 0) {
