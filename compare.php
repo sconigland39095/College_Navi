@@ -24,7 +24,7 @@
         <!-- https://www.youtube.com/watch?v=-wwzb42wkME -->
         <?php
             if (isset($_SESSION['USERNAME'])){
-                $menu = array("checklist.php"=>"Application Checklist", "search.php"=>"College Search");
+                $menu = array("checklist.php"=>"Application Checklist", "search.php"=>"College Search", "account.php" => "Account");
             }
             else {
                 $menu = array("search.php"=>"College Search");
@@ -114,8 +114,8 @@
         echo("<style>.rightCompare{width: 16.5%;margin-left: 5px}</style>");
     }
 
-    //echo('<button style="float: left; margin-top: 20px; margin-right: 50px;" onclick="history.back()">Back to Results</button>');
-    echo('<button style="float: left; margin-top: 20px; margin-right: 50px;" onclick="window.location.href=\'result.php\'">Back to Results</button>');
+    echo('<button style="float: left; margin-top: 20px; margin-right: 50px;" onclick="history.back()">Back to Results</button>');
+    //echo('<button style="float: left; margin-top: 20px; margin-right: 50px;" onclick="window.location.href=\'result.php\'">Back to Results</button>');
     echo('<h3>Comparing ' . $index . ' Schools...</h3>');
     echo('<hr>');
     echo('<p class="p3">Disclaimer: If a section is blank or reading "N/A," then the respective data just isn\'t available for the college</p>');

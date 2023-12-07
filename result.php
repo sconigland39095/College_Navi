@@ -533,6 +533,17 @@ $RESULT = mysqli_query($conn,$SEARCH);
 
     echo("</table>");
 
+    //uncheck all checkboxes
+    echo("<script>
+        var checks = document.getElementsByTagName('input');
+        for (var check of checks) {
+            const name = check.getAttribute('name');
+            if (name == 'setComp') {
+                name.checked = false;
+            }
+        }
+    </script>");
+
     $conn->close();
     echo("</div>");
     ?>
