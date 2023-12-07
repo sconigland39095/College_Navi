@@ -167,8 +167,8 @@
             var satScoreInput = document.getElementById('satScore');
             var satScore = parseInt(satScoreInput.value, 10);
 
-            if (isNaN(satScore) || satScore < 400 || satScore > 1600 || (satScore % 20 !== 0)) {
-                alert('SAT Score must be between 400 and 1600 in increments of 20.');
+            if (isNaN(satScore) || satScore < 400 || satScore > 1600 || (satScore % 10 !== 0)) {
+                alert('SAT Score must be between 400 and 1600 in increments of 10.');
                 satScoreInput.value = '';
                 return false;
             }
