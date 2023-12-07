@@ -15,7 +15,7 @@ session_start();
         <!-- https://www.youtube.com/watch?v=-wwzb42wkME -->
         <?php
             if (isset($_SESSION['USERNAME'])){
-                $menu = array("checklist.php"=>"Application Checklist", "search.php"=>"College Search");
+                $menu = array("checklist.php"=>"Application Checklist", "search.php"=>"College Search", "account.php" => "Account");
             }
             else {
                 $menu = array("search.php"=>"College Search");

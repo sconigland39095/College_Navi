@@ -2,6 +2,7 @@ function createListItem(college) {
     // create a new listItem
     var listItem = document.createElement('li');
     listItem.className = 'college-item';
+    listItem.id = `school-${college.schoolID}`;
 
     // Create a header element within the listItem
     var header = document.createElement('div');
@@ -11,7 +12,7 @@ function createListItem(college) {
         listItem.classList.add('completed');
     }
 
-    header.innerHTML = `${college.name}, Status: ${college.isApplied == 1 ? 'COMPLETED' : 'INCOMPLETE'}`;
+    header.innerHTML = `${college.name}, Status: ${college.isApplied == 1 ? 'COMPLETE' : 'INCOMPLETE'}`;
 
     // create the dropdown section and append it to the listItem
     var dropdownContent = createDropdownContent(college, listItem);
@@ -110,6 +111,23 @@ function toggleDropdown(dropdownContent) {
     dropdownContent.style.display = (dropdownContent.style.display === 'block') ? 'none' : 'block';
 }
 
+function displayProgress(completed, total) {
+    var schoolTitleElement = document.getElementById('schoolChecklist');
+    var titleElement = document.getElementById('mainTitle');
+    var newTextElement = document.getElementById('progressText'); // Assuming an id for easy identification
+
+    if (!newTextElement) {
+        newTextElement = document.createElement('h3');
+        newTextElement.id = 'progressText'; // Set an id for easy identification
+        schoolTitleElement.insertBefore(newTextElement, schoolTitleElement.firstChild);
+    }
+
+    if (total !== 0) {
+        newTextElement.textContent = `School Checklist ${completed} / ${total}`;
+    } else {
+        newTextElement.textContent = `School Checklist 0%`;
+    }
+}
 
 // display college list
 function displayCollege(collegeName, collegeURL, isCompleted, schoolNum){
@@ -124,20 +142,6 @@ function displayCollege(collegeName, collegeURL, isCompleted, schoolNum){
     var checklistElement = document.getElementById('checklist');
     var listItem = createListItem(college);
     checklistElement.appendChild(listItem);
-}
-
-function displayProgress(completed, total){
-    var schoolTitleElement = document.getElementById('schoolChecklist');
-    var titleElement = document.getElementById('mainTitle');
-    var newTextElement = document.createElement('h3');
-
-    if(total != 0){
-        newTextElement.textContent = `School Checklist ${completed} / ${total}`;
-    
-    }else{
-        newTextElement.textContent = `School Checklist 0%`
-    }
-    schoolTitleElement.insertBefore(newTextElement, schoolTitleElement.firstChild);
 }
 
 clearList();

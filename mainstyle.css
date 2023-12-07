@@ -324,6 +324,6 @@ button.logout:hover {
 
 
 /* green color for added button */
-#added {
+.added {
     background-color: green;
 }
