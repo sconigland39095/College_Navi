@@ -59,30 +59,6 @@
     td {text-align: center;}
 </style>
 
-<p class="p3">Disclaimer: If a section is blank or reading "N/A," then the respective data just isn't available for the college</p>
-
-<div class="leftCompare">
-<br>
-<b>
-Name:
-<br><br><br><br>
-State:
-<br><br><br><br>
-City:
-<br><br><br><br>
-In State Tuition:
-<br><br><br><br>
-Out of State Tuition:
-<br><br><br><br>
-Total # of Students:
-<br><br><br><br>
-Average SAT Score:
-<br><br><br>
-Admission Rate:
-</b>
-</div>
-
-
 <?php
     //for re-retrieving data from database
     $dbservername = "localhost";
@@ -138,7 +114,36 @@ Admission Rate:
         echo("<style>.rightCompare{width: 16.5%;margin-left: 5px}</style>");
     }
 
-    
+    //echo('<button style="float: left; margin-top: 20px; margin-right: 50px;" onclick="history.back()">Back to Results</button>');
+    echo('<button style="float: left; margin-top: 20px; margin-right: 50px;" onclick="window.location.href=\'result.php\'">Back to Results</button>');
+    echo('<h3>Comparing ' . $index . ' Schools...</h3>');
+    echo('<hr>');
+    echo('<p class="p3">Disclaimer: If a section is blank or reading "N/A," then the respective data just isn\'t available for the college</p>');
+    //echo('<br><br>');
+?>
+
+<div class="leftCompare">
+<br>
+<b>
+Name:
+<br><br><br><br>
+State:
+<br><br><br><br>
+City:
+<br><br><br><br>
+In State Tuition:
+<br><br><br>
+Out of State Tuition:
+<br><br><br>
+Total # of Students:
+<br><br><br>
+Average SAT Score:
+<br><br><br><br>
+Admission Rate:
+</b>
+</div>
+
+<?php
     //print data from each school in it's own column
     $colnum = 0;
     while ($colnum < $index) {
@@ -151,10 +156,10 @@ Admission Rate:
             //checks to make sure values are set, otherwise prints N/A
             if($rownum == 3 or $rownum == 4){
                 if(isset($schools[$colnum][$rownum])){
-                    echo("$ " . number_format($schools[$colnum][$rownum]) . "<br><br><br><br><br>");
+                    echo("$" . number_format($schools[$colnum][$rownum]) . "<br><br><br><br>");
                 }
                 else{
-                    echo("[N/A]<br><br><br><br><br>");
+                    echo("[N/A]<br><br><br><br>");
                 }
                 
             }
@@ -163,7 +168,7 @@ Admission Rate:
             }
             else if ($rownum == 7){
                 if(isset($schools[$colnum][$rownum])){
-                    echo(($schools[$colnum][$rownum]*100) . " %<br><br><br><br><br>");
+                    echo(($schools[$colnum][$rownum]*100) . "%<br><br><br><br>");
                 }
                 else{
                     echo("[N/A]<br><br><br><br>");
@@ -171,10 +176,10 @@ Admission Rate:
             }
             else{
                 if(isset($schools[$colnum][$rownum])){
-                    echo($schools[$colnum][$rownum] . "<br><br><br><br><br>");
+                    echo($schools[$colnum][$rownum] . "<br><br><br><br>");
                 }
                 else{
-                    echo("[N/A]<br><br><br><br><br>");
+                    echo("[N/A]<br><br><br><br>");
                 }
                 
             }
@@ -190,6 +195,8 @@ Admission Rate:
 </body>
 
 <footer>
+    <br><br>
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
     <hr>
     <p>All data used is provided by <a href="https://collegescorecard.ed.gov/data">College Scorecard.</a></p>
     <p>Data last updated: 2022</p>
