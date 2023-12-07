@@ -539,7 +539,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
         for (var check of checks) {
             const name = check.getAttribute('name');
             if (name == 'setComp') {
-                name.checked = false;
+                check.checked = false;
             }
         }
     </script>");
