@@ -370,10 +370,15 @@ $RESULT = mysqli_query($conn,$SEARCH);
 ?>
 
 
+<!-- 
+    // load checklist methods, to create a button to add to checklist  
+    // in the future add functionliaty to highlight colleges that are already added
+-->
 <html>
     <head>
         <title>College-Navi</title>
         <link rel="stylesheet" href="mainstyle.css">
+        <script src = "methodsChecklist.js"> </script>
 
     </head>
 
@@ -382,7 +387,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
         <!-- https://www.youtube.com/watch?v=-wwzb42wkME -->
         <?php
             if (isset($_SESSION['USERNAME'])){
-                $menu = array("checklist.php"=>"Application Checklist", "search.php"=>"College Search", "account.php" => "Account");
+                $menu = array("checklist.php"=>"Application Checklist", "search.php"=>"College Search");
             }
             else {
                 $menu = array("search.php"=>"College Search");
@@ -483,7 +488,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
             echo("<td>" . $row["tuitionfee_out"] . "</td>");
             echo("<td>" . $row["total_students"] . "</td>");
 
-            // create hidden form for adding schools to SAVED_SCHOOLS
+            // create hidden form for adding schools to SAVED_SCHOOLES
             if (isset( $_SESSION["USER_ID"])){
                 $userid = $_SESSION["USER_ID"];
 
@@ -500,11 +505,18 @@ $RESULT = mysqli_query($conn,$SEARCH);
                 $resultCheck = mysqli_query($conn, $sqlCheck);
 
 
+                
+                // if it hasn't add it
                 if ($resultCheck->num_rows === 0) {
-                    echo "<td><button id='addToChecklistBtn-$schoolid' onclick='addToChecklist($schoolid, $userid)'>Add to Checklist</button></td>";
+                    echo("<td><button onclick=\"document.getElementById('$schoolid-add').submit()\">Add to Checklist</button></td>");
                 }else{
-                    echo "<td><button id='addToChecklistBtn-$schoolid' class= 'added' onclick='addToChecklist($schoolid, $userid)'>Add to Checklist</button></td>";
+                // if it has, draw the button green
+                    echo("<td><button id=added onclick=\"document.getElementById('$schoolid-add').submit()\">Add to Checklist</button></td>");
                 }
+                
+
+
+
 
 
             }else{
@@ -522,7 +534,7 @@ $RESULT = mysqli_query($conn,$SEARCH);
 
             //checkbox to save compare cookies
             $name = $row["name"];
-            echo("<td><input type='checkbox' name='setComp' onclick=\"setComp('$name', '$schoolid', this)\"></input></td>");
+            echo("<td><input type='checkbox' name='setComp' id='$name' onclick=\"setComp('$name', '$schoolid', this)\"></input></td>");
 
             echo("</tr>");
 
@@ -533,43 +545,22 @@ $RESULT = mysqli_query($conn,$SEARCH);
 
     echo("</table>");
 
+
+    echo("<script>
+        var checks = document.getElementsByTagName('input');
+        for (var check of checks) {
+            const name = check.getAttribute('name');
+            if (name == 'setComp') {
+                name.checked = false;
+            }
+        }
+    </script>");
+
     $conn->close();
     echo("</div>");
     ?>
 
 </body>
-
-<script>
-    function addToChecklist(schoolId, userId) {
-        // AJAX request using fetch
-        fetch('addSchool.php', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/x-www-form-urlencoded',
-            },
-            body: 'schoolId=' + schoolId + '&userId=' + userId,
-        })
-        .then(response => response.json())
-        .then(data => {
-            // update the button, make green
-            updateButtonStyle(data.status, schoolId);
-        })
-        .catch(error => {
-            console.error('Error:', error);
-        });
-    }
-
-    function updateButtonStyle(status, schoolId) {
-        const addButton = document.getElementById('addToChecklistBtn-' + schoolId);
-
-        if (status === 'added') {
-            //make green 
-            addButton.classList.toggle('added');
-            addButton.disabled = true;
-        }
-    }
-</script>
-
 
 <footer>
     <br><br>
