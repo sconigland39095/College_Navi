@@ -337,10 +337,11 @@ function submitAction(action, schoolID) {
         // update the UI based on the action (complete or remove)
         if (action.includes('updateApplied.php')) {
             updateAppliedUI(schoolID, data);
+            allDone()
         } else if (action.includes('removeSchool.php')) {
             removeSchoolUI(schoolID, data);
         }
-        allDone()
+        
     })
     .catch(error => {
         console.error('Error:', error);
@@ -395,7 +396,15 @@ function removeSchoolUI(schoolID, data) {
 
 function allDone(){
     if (completedSchools / totalSchools == 1.0){
+        var audio = new Audio('congrats.mp3');
+
+        audio.play().then(() => {
         alert('Congratulations!\nYou have finished the College Application Process!');
+        }).catch((error) => {
+        console.error('Error playing audio:', error);
+        // if error playing sound, just show alert
+        alert('Congratulations!\nYou have finished the College Application Process!');
+        });
         
     }
 }
